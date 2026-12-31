@@ -142,6 +142,16 @@ function syncCard(card, pair) {
 
   card.querySelector('[data-role="watchInfo"]').textContent = fmtZone(pair.watchZone);
   card.querySelector('[data-role="click1Info"]').textContent = fmtZone(pair.clickZone1);
+  // Mirror of what the target zone currently says. Absent until a zone exists;
+  // the text comes from the page, never from the click path.
+  const readEl = card.querySelector('[data-role="click1Read"]');
+  const targetRead = pair.clickZone1 ? pair.lastTargetRead : null;
+  readEl.hidden = !pair.clickZone1;
+  if (pair.clickZone1) {
+    readEl.textContent = targetRead ? targetRead.text : pair.targetUrl ? 'nothing readable there yet' : 'no target selected';
+    readEl.dataset.s = targetRead ? 'text' : 'none';
+    readEl.title = targetRead ? `target zone said "${targetRead.text}" at ${new Date(targetRead.at).toLocaleTimeString()}` : 'read straight off the target tab while powered on';
+  }
   card.querySelector('[data-role="click2Info"]').textContent = pair.clickZone2
     ? fmtZone(pair.clickZone2)
     : 'optional → falls back to zone 1';

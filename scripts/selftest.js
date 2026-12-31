@@ -126,6 +126,12 @@ async function main() {
   check('pair B stayed untouched', fireCount(b.id) === 0 && (await pages[1].evaluate(() => window.clicks || 0)) === 0);
   check('pair A disarmed itself single-shot', store.get(a.id).armed === false);
 
+  const mirrored = await waitFor(() => (store.get(a.id).lastTargetRead || {}).text === 'CLICK');
+  check('target zone text is mirrored onto the pair', mirrored,
+    JSON.stringify(store.get(a.id).lastTargetRead));
+  store.setZone(a.id, 'click1', null);
+  check('clearing the click zone drops the mirror', store.get(a.id).lastTargetRead === null);
+
   /* ---- scenario B: power OFF mid-sequence aborts before click 2 ---- */
   console.log('\n[B] toggling OFF between the two steps');
   const c = await setup('C', 1, 0, { delayMs: 1400 });

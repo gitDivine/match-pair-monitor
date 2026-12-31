@@ -63,7 +63,29 @@ function expect(label, actual, wanted) {
   const toasts = await page.locator('.toast').allInnerTexts();
   expect('arm guard blocks empty pair', toasts.some((t) => t.includes('cannot arm - missing Watch Zone')), true);
   expect('arm did not stick', await page.locator('.card [data-action="arm"]').first().innerText(), 'Arm single-shot');
+  // The target-zone mirror is fed from the target tab, not from the picker, so
+  // push a synthetic pair through the dashboard socket instead of clicking.
+  const pairId = await page.locator('.card').first().getAttribute('data-id');
+  const base = (await (await fetch(`${BASE}/api/state`)).json()).pairs.find((p) => p.id === pairId);
+  const push = (extra) =>
+    page.evaluate(([p]) => window.handle({ type: 'pair', payload: { kind: 'update', pair: p } }), [
+      {
+        ...base,
+        targetUrl: 'https://example.test/event',
+        clickZone1: { x: 10, y: 20, width: 100, height: 40, centerX: 60, centerY: 40, tabId: null },
+        ...extra
+      }
+    ]);
+  await push({ lastTargetRead: { at: new Date().toISOString(), text: 'PLACE BET' } });
+  const readEl = page.locator('.card [data-role="click1Read"]').first();
+  expect('target readout shows the site words', await readEl.innerText(), 'PLACE BET');
+  expect('target readout is visible', await readEl.isVisible(), true);
+  await push({ lastTargetRead: { at: new Date().toISOString(), text: 'ACCEPT ODDS' } });
+  expect('target readout follows the site', await readEl.innerText(), 'ACCEPT ODDS');
+  await push({ lastTargetRead: null });
+  expect('empty target box says so', await readEl.innerText(), 'nothing readable there yet');
   await page.locator('.card').first().screenshot({ path: 'ui-card.png' });
+
 
   await page.click('#kill');
   await page.waitForTimeout(700);

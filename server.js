@@ -228,6 +228,7 @@ async function pickFor(pair, which) {
 
   await bridge.bringToFront(tabId);
   await bridge.revive(page);
+  await bridge.pin(page);
   store.setStatus(pair.id, 'PICKING');
 
   const title = isWatch ? 'Watch Zone - score digits' : `Click Zone ${which === 'click2' ? 2 : 1}`;
@@ -309,6 +310,7 @@ async function probePair(pair) {
     url: pair.sourceUrl
   });
   await bridge.revive(page);
+  await bridge.pin(page);
   return readZone(page, pair, {
     x: pair.watchZone.x,
     y: pair.watchZone.y,
@@ -408,6 +410,7 @@ async function handlePairAction(req, res, pair, action) {
       if (!pair.clickZone1 || !pair.targetUrl) return json(res, 400, { ok: false, error: 'need target URL + Click Zone 1' });
       const existing = bridge.getPage(pair.clickZone1.tabId);
       const page = existing || (await bridge.ensurePage({ preferredTabId: pair.targetTabId, url: pair.targetUrl })).page;
+      await bridge.pin(page);
       const snapshot = {
         gen: pair.generation,
         page,

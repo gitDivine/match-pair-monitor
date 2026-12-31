@@ -493,6 +493,24 @@ main {
   color: var(--muted);
 }
 
+/* Live text mirrored from the target zone - what the click would land on now. */
+.target-read {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px dashed var(--line);
+  background: #0b1220;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.target-read[data-s="text"] {
+  border-style: solid;
+  color: var(--text);
+  font-weight: 600;
+}
+
 .detector span {
   font-size: 10.5px;
   color: var(--muted);

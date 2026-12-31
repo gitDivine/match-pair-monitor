@@ -34,7 +34,7 @@ to the code. Book logins live in the dedicated Chrome profile, never in here.
 
 - Windows, Node 18+
 - Google Chrome installed
-- One Chrome window that stays open while you work
+- One Chrome window per page, each left open while you work
 
 ## 1. Start Chrome with the debug port
 
@@ -42,16 +42,16 @@ Close every Chrome window first (the port only opens on a fresh start), then run
 this as one line:
 
 ```powershell
-& "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="$env:USERPROFILE\.mpm-chrome-profile"
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="$env:USERPROFILE\.mpm-chrome-profile" --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-features=AutomaticTabDiscarding,CalculateNativeWinOcclusion
 ```
 
 Keep it on one line. If you wrap it, every line except the last needs a trailing
 backtick, and the arguments must not be sent as their own statement - a bare
 `--remote-debugging-port=9222` gives `Missing expression after unary operator '--'`.
 
-Log into your books in that window, open the match pages, and leave the window
-running. The dedicated `--user-data-dir` keeps this profile separate from your
-daily browsing profile.
+Log into your books in those windows, open the match pages, and leave them
+running - one page per window, not several tabs in one. The dedicated
+`--user-data-dir` keeps this profile separate from your daily browsing profile.
 
 You can skip this step entirely: `npm start` runs exactly this command itself
 when nothing is listening on 9222 (see below), so the app opens the same profile
@@ -84,7 +84,10 @@ The card is laid out in the order you work:
    (`number detected (x)` for a single digit block). If that is not the score,
    box again or press `Re-check` - it re-reads the same rectangle on demand.
 5. **3 - Where to click:** `Pick Click Zone 1`, plus `Click Zone 2` if the flow
-   needs two clicks. Both are only used when firing, never for detection.
+   needs two clicks. Both are only used when firing, never for detection. The
+   card echoes what the box currently says on the target site (`PLACE BET`,
+   `ACCEPT ODDS`, …), refreshed twice a second, so you can see a bookie swap the
+   button before arming.
 6. **4 - Power on, then arm:** choose the watch mode (`Home Only` / `Away Only` /
    `Both`) and the delay between the two clicks, toggle `OFF` → `ON`, press
    `Arm single-shot`.
@@ -118,27 +121,48 @@ baseline is kept and the pair stays armed.
 A book reloading or re-rendering its score block produces exactly the same
 `RECONNECTING`, and that is on purpose: during the gap there is nothing to
 compare, so nothing fires. Digits returning re-baseline silently, which means an
-increase that lands *inside* a refresh gap or while the window is minimised is
-absorbed as the new baseline and does not click. Keep the score tab visible when
-an increase matters. `npm start` launches Chrome with
-`--disable-background-timer-throttling`, `--disable-backgrounding-occluded-windows`
-and `--disable-renderer-backgrounding` to reduce how much the page pauses in the
-background.
+increase that lands *inside* a refresh gap is absorbed as the new baseline and
+does not click.
+
+Backgrounding is where Chrome does most of the damage. A tab behind another tab
+of the *same* window is throttled to roughly one timer tick per second with its
+frame loop stopped; measured on this app, a click fired into that tab took up to
+1.9 s to be seen by the page. A tab that is the front tab of its **own** window
+is not throttled at all, even when the whole window sits behind another window:
+the same measurement gives 45-96 ms, `document.hidden` stays false and the page
+renders at 30-60 fps. That is why a pair's source page and its target page each
+get their own Chrome window instead of sharing one - the watcher keeps full
+speed while the target window is the one on screen, and vice versa.
+
+To keep that true, leave Memory Saver off (`chrome://settings/performance`).
+Discarding is a separate mechanism from throttling: it *unloads* an idle tab to
+free RAM, which throws away the injected observer on a watch page and forces a
+target page to reload before it could take a bet. `npm start` already launches
+Chrome with the anti-throttling switches and
+`--disable-features=AutomaticTabDiscarding,CalculateNativeWinOcclusion`; a Chrome
+you start yourself only gets those if you put them on its command line.
+
+The target-zone readout on a card is one extra read per pair every 500 ms against
+the target tab, and it stands down completely while a sequence runs, so a fire
+never queues behind it. Measured worst case with the echo live was 64 ms against
+45-96 ms without it - inside the noise. `MPM_NO_TARGET_READ=1` turns it off if you
+would rather not have the extra evaluate at all.
 
 ## How many pairs
 
-There is no built-in cap. Every pair is independent: its own tab (or its own
-slot on a shared tab), its own generation, its own log. What limits you in
-practice is the browser: each watched tab is a live renderer, and every pair's
-book page keeps polling. Rough guidance:
+There is no built-in cap. Every pair is independent: its own windows, its own
+generation, its own log. What limits you in practice is RAM: a pair wants one
+Chrome per page (see above), and a Chrome with one tab costs roughly 200-300 MB,
+so a pair costs about 0.5 GB. On 16 GB, with the app and your other work on the
+machine, 5-8 pairs is the honest range - the tenth card is where the OS starts
+swapping and everything slows down together.
 
-- 5-10 pairs with a source tab each is comfortable on a normal desktop.
-- Each pair needs one watch tab and one click tab; two pairs may share a tab as
-  long as their zones do not overlap.
-- Watch one book per tab. Ten tabs of one heavy site cost more than ten light
+- Watch one book per window. Ten pages of one heavy site cost more than ten light
   ones.
-- Keep the tabs visible or at least in one window; many heavily throttled
-  background tabs is what makes reads stutter.
+- Two pairs can share a window only if their zones do not overlap and neither
+  pair's page sits behind another tab - a shared window means one of them is
+  throttled again.
+- Pages behind other *windows* are fine; pages behind another *tab* are not.
 
 ## Safety model
 
@@ -173,9 +197,10 @@ the pair stays armed and ready for the next real increase.
 | `npm run probe` | bot-wall / reachability probe of a real book: starts a real Chrome on 9222 and reports status, `navigator.webdriver`, iframes and Cloudflare/CAPTCHA markers |
 | `npm run selftest` | end-to-end proof of isolation, mid-sequence abort, reload re-baseline and dry run (uses its own profile/port) |
 | `npm run ui-smoke` | drives the dashboard headlessly: add, label, reload, power, arm guard, kill, delete, and saves `ui-card.png` so the card can be eyeballed. Wipes existing pairs (also via its emergency-stop check), needs the server running |
+| `npm run latency` | measures detection-to-click latency on a throwaway page in two throwaway Chromes (9334/9335): a front sample, then five samples with the watched window pushed behind another window. Prints `PASS`/`FAIL` against a 500 ms budget. Set `MPM_LAT_DEBUG=lat.click.log` for a per-attempt trace, `MPM_NO_PIN=1` to compare without pinning |
 
-Both `e2e` and `ui-smoke` print `PASS`/`FAIL` per check and exit non-zero on any
-failure.
+Both `e2e`, `latency` and `ui-smoke` print `PASS`/`FAIL` per check and exit
+non-zero on any failure.
 
 ## Files
 
