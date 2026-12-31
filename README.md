@@ -1,0 +1,199 @@
+# Match Pair Monitor
+
+Local, site-agnostic live monitor for two-number score blocks (e.g. basketball
+Home/Away) with a background two-step click executor. Every match is an isolated
+"pair" with its own watch zone, its own click zones, its own watch mode and its
+own `generation` counter.
+
+Nothing is injected into the site's JS and no extension is needed: zones are
+coordinate rectangles that are sampled on the live DOM, and clicks are dispatched
+through the CDP input channel, so the OS pointer never moves and tabs do not need
+focus.
+
+![dashboard card](docs/card.png)
+
+## Quick start
+
+```powershell
+git clone https://github.com/gitDivine/match-pair-monitor
+cd match-pair-monitor
+npm install
+npm start
+```
+
+Then open `http://localhost:3000`, add a pair and follow the numbered steps on
+the card: watch zone → confirm the digits → click zones → power on, arm. The full
+walkthrough, including the Chrome debug-port start, is below.
+
+The dashboard binds to `127.0.0.1` only and keeps all state in `config.json` next
+to the code. Book logins live in the dedicated Chrome profile, never in here.
+
+---
+
+## Requirements
+
+- Windows, Node 18+
+- Google Chrome installed
+- One Chrome window that stays open while you work
+
+## 1. Start Chrome with the debug port
+
+Close every Chrome window first (the port only opens on a fresh start), then run
+this as one line:
+
+```powershell
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="$env:USERPROFILE\.mpm-chrome-profile"
+```
+
+Keep it on one line. If you wrap it, every line except the last needs a trailing
+backtick, and the arguments must not be sent as their own statement - a bare
+`--remote-debugging-port=9222` gives `Missing expression after unary operator '--'`.
+
+Log into your books in that window, open the match pages, and leave the window
+running. The dedicated `--user-data-dir` keeps this profile separate from your
+daily browsing profile.
+
+You can skip this step entirely: `npm start` runs exactly this command itself
+when nothing is listening on 9222 (see below), so the app opens the same profile
+for you.
+
+## 2. Install and start
+
+```powershell
+cd C:\Users\njoku\match-pair-monitor
+npm install
+npm start
+```
+
+Open http://localhost:3000
+
+`npm start` attaches to the Chrome you just started (`127.0.0.1:9222`). If the
+port is dead it falls back to launching the same persistent profile itself -
+still exactly one browser context, still logged in.
+
+## 3. Configure a pair
+
+The card is laid out in the order you work:
+
+1. `+ Add Pair`
+2. Paste the source (watch) URL and the target (click) URL. Use `Open` to load
+   them, or pick an already-open tab from the `pin open tab…` dropdown.
+3. **1 - Watch the digits:** `Pick Watch Zone` → drag a box over the score digits
+   in the browser tab. The box is read immediately afterwards.
+4. **2 - Confirm what the box reads:** the card shows `numbers detected (x, y)`
+   (`number detected (x)` for a single digit block). If that is not the score,
+   box again or press `Re-check` - it re-reads the same rectangle on demand.
+5. **3 - Where to click:** `Pick Click Zone 1`, plus `Click Zone 2` if the flow
+   needs two clicks. Both are only used when firing, never for detection.
+6. **4 - Power on, then arm:** choose the watch mode (`Home Only` / `Away Only` /
+   `Both`) and the delay between the two clicks, toggle `OFF` → `ON`, press
+   `Arm single-shot`.
+
+Arming is refused with the reason spelled out (`cannot arm - missing Watch Zone`,
+`missing a read number`) until the zone exists, the click zone exists and the
+box has actually produced digits. Arming is one-shot: the first valid increase
+disarms the pair again. Picking a zone always drops the pair to `OFF` first, so
+nothing fires while you draw.
+
+The mode selector is parked when the zone holds one number - that number is then
+the watched one, and any increase fires.
+
+Picking stays on whatever the tab shows. If you clicked through to a specific
+match by hand, `Pick Watch Zone` keeps you there (the `+` crosshair only blocks
+the page while you drag; `Esc` cancels) and the source/target URL is updated to
+that page, so arming and restarts reopen the match you picked on.
+
+Every card has a free-text note field under its header for what you are watching
+on it. Notes are never parsed - they do not affect detection and do not bump the
+generation, so you can write one on an armed pair.
+
+## Window size, minimising, refreshes
+
+Zone boxes remember the window they were drawn on. Resizing or un-maximising
+Chrome rescales the watch box and the click zones instead of leaving them on the
+old layout, so a resize costs nothing. While a resize is in flight the read can
+miss the digits for a moment - that is the normal `RECONNECTING` path, the
+baseline is kept and the pair stays armed.
+
+A book reloading or re-rendering its score block produces exactly the same
+`RECONNECTING`, and that is on purpose: during the gap there is nothing to
+compare, so nothing fires. Digits returning re-baseline silently, which means an
+increase that lands *inside* a refresh gap or while the window is minimised is
+absorbed as the new baseline and does not click. Keep the score tab visible when
+an increase matters. `npm start` launches Chrome with
+`--disable-background-timer-throttling`, `--disable-backgrounding-occluded-windows`
+and `--disable-renderer-backgrounding` to reduce how much the page pauses in the
+background.
+
+## How many pairs
+
+There is no built-in cap. Every pair is independent: its own tab (or its own
+slot on a shared tab), its own generation, its own log. What limits you in
+practice is the browser: each watched tab is a live renderer, and every pair's
+book page keeps polling. Rough guidance:
+
+- 5-10 pairs with a source tab each is comfortable on a normal desktop.
+- Each pair needs one watch tab and one click tab; two pairs may share a tab as
+  long as their zones do not overlap.
+- Watch one book per tab. Ten tabs of one heavy site cost more than ten light
+  ones.
+- Keep the tabs visible or at least in one window; many heavily throttled
+  background tabs is what makes reads stutter.
+
+## Safety model
+
+- Detection is the parsed integer the box holds, compared with the previous read:
+  only a strictly larger number fires. A pixel change, a repaint or the cursor
+  moving over the digits cannot.
+- `generation` bumps on every edit. In-page reports, queued restarts and the
+  running click sequence all carry the generation they were born with; anything
+  that no longer matches is dropped. Toggling `OFF` mid-sequence therefore
+  aborts before click 2.
+- Guarded arming: a pair without a Watch Zone, without a Click Zone 1, or without
+  a read number in the box cannot be armed.
+- Dry run logs the plan without clicking.
+- Emergency Stop forces every pair `OFF` in one shot.
+- Sessions are shared: everything runs in the browser's single default context,
+  never in a fresh one.
+
+## Reload / skeleton handling
+
+If the watch zone stops yielding digits the pair goes `RECONNECTING` and keeps
+the old value for ~1.2 s. A live reload re-attaches the watcher; when digits come
+back the baseline is restored silently, so a reload never fires on its own and
+the pair stays armed and ready for the next real increase.
+
+## Scripts
+
+| script | purpose |
+| --- | --- |
+| `npm start` | run the monitor + dashboard on port 3000 |
+| `npm run attach-test` | check that CDP is reachable and list the open tabs |
+| `npm run e2e` | full live run against two throwaway fixture sites: picks with real mouse drags, readouts, cross-fire isolation, single-number zone, mid-sequence behaviour, reload re-baseline, dry run. Starts its own Chrome (9333) and its own server (3100), so a dashboard on 3000 is untouched |
+| `npm run probe` | bot-wall / reachability probe of a real book: starts a real Chrome on 9222 and reports status, `navigator.webdriver`, iframes and Cloudflare/CAPTCHA markers |
+| `npm run selftest` | end-to-end proof of isolation, mid-sequence abort, reload re-baseline and dry run (uses its own profile/port) |
+| `npm run ui-smoke` | drives the dashboard headlessly: add, label, reload, power, arm guard, kill, delete, and saves `ui-card.png` so the card can be eyeballed. Wipes existing pairs (also via its emergency-stop check), needs the server running |
+
+Both `e2e` and `ui-smoke` print `PASS`/`FAIL` per check and exit non-zero on any
+failure.
+
+## Files
+
+- `config.json` - pairs and their zones (created on first run, git-ignored)
+- `zones/` - zone preview screenshots
+- `lib/` - store, browser bridge, injector, picker, executor, watcher
+
+## Troubleshooting
+
+- **"browser not attached"** - Chrome is not listening on 9222. Close all Chrome
+  windows and restart step 1.
+- **"profile is already in use"** - two monitor instances share the same profile.
+  Stop the other instance (or the leftover Chrome) first.
+- **picks land in the wrong tab** - the tab was navigated after pinning; re-pin
+  it from the dropdown and re-pick the zones.
+- **"tab stopped answering - close it and pick again"** - the tab outlived the
+  browser session that created it (its isolated world is stale). The monitor
+  reloads a wedged tab once on its own; if that fails, close the tab and pick
+  again.
+- **readout says `no number found in that box`** - the rectangle holds no digits:
+  widen it slightly so the numbers are fully inside, then `Re-check`.

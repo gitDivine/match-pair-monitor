@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Match Pair Monitor</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="link-dot" title="browser link"></span>
+        <h1>Match Pair Monitor</h1>
+        <span class="link-state" id="link-state">checking browser…</span>
+      </div>
+      <div class="top-actions">
+        <span class="counter" id="counter">Active: 0 / 0 saved</span>
+        <button class="btn primary" id="add-pair">+ Add Pair</button>
+        <button class="btn danger" id="kill">Emergency Stop</button>
+      </div>
+    </header>
+
+    <main>
+      <p class="hint" id="global-hint">
+        Every card is an isolated pair: its own watch zone, its own click zones, its own generation. Turn a pair
+        <b>OFF</b> before editing it. Pairs are created OFF and never auto-arm.
+      </p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty">No pairs yet. Click <b>+ Add Pair</b> to start.</p>
+    </main>
+
+    <div class="toasts" id="toasts"></div>
+
+    <template id="card-tpl">
+      <article class="card" data-role="card">
+        <div class="card-top">
+          <input class="label" data-role="label" placeholder="Match label" />
+          <span class="badge" data-role="status">OFF</span>
+          <span class="gen" data-role="gen" title="generation">g1</span>
+          <button class="btn ghost" data-action="duplicate" title="Duplicate pair">⧉</button>
+          <button class="btn ghost" data-action="delete" title="Delete pair">✕</button>
+        </div>
+
+        <textarea class="note" data-role="note" rows="1" maxlength="2000" placeholder="note for yourself - what this card is watching (free text, never used for detection)"></textarea>
+
+        <div class="rows">
+          <div class="step-head"><span class="step">1</span> Watch the score<div class="step-sub">open the watch tab, box the digits, press Re-check</div></div>
+          <label class="row">
+            <span>Source URL</span>
+            <input data-role="sourceUrl" placeholder="watch tab url" />
+          </label>
+          <div class="row-btns">
+            <button class="btn" data-action="open-source">Open</button>
+            <select data-role="tabs-source" class="tab-pick"><option value="">pin open tab…</option></select>
+          </div>
+        </div>
+
+        <div class="zones">
+          <div class="zone watch">
+            <div class="zone-head"><b>Watch Zone</b><span data-role="watchInfo">—</span></div>
+            <div class="zone-body">
+              <button class="btn" data-action="pick-watch">Pick Watch Zone</button>
+              <button class="btn ghost" data-action="probe" data-role="probe" title="read the zone again">Re-check</button>
+              <button class="btn ghost" data-action="clear-watch" title="clear">✕</button>
+            </div>
+            <img data-role="watchPreview" class="preview" alt="" hidden />
+          </div>
+
+          <div class="step-head"><span class="step">2</span> Confirm what the box reads<div class="step-sub">numbers, not pixels</div></div>
+          <div class="detector" data-role="detector">
+            <b data-role="detectorText">No number read yet</b>
+            <span data-role="detectorHint">box the score digits, then Re-check</span>
+          </div>
+
+          <div class="step-head"><span class="step">3</span> Where to click when it goes up<div class="step-sub">clicks only - never used for detection</div></div>
+          <div class="zone">
+            <div class="zone-head"><b>Click Zone 1</b><span data-role="click1Info">—</span></div>
+            <div class="zone-body">
+              <button class="btn" data-action="pick-click1">Pick Click Zone 1</button>
+              <button class="btn ghost" data-action="clear-click1" title="clear">✕</button>
+            </div>
+            <img data-role="click1Preview" class="preview" alt="" hidden />
+          </div>
+          <div class="zone">
+            <div class="zone-head"><b>Click Zone 2</b><span data-role="click2Info">optional</span></div>
+            <div class="zone-body">
+              <button class="btn" data-action="pick-click2">Pick Click Zone 2</button>
+              <button class="btn ghost" data-action="clear-click2" title="clear">✕</button>
+            </div>
+            <img data-role="click2Preview" class="preview" alt="" hidden />
+          </div>
+          <div class="tgt">
+            <label class="row">
+              <span>Target URL</span>
+              <input data-role="targetUrl" placeholder="click tab url" />
+            </label>
+            <div class="row-btns">
+              <button class="btn" data-action="open-target">Open</button>
+              <select data-role="tabs-target" class="tab-pick"><option value="">pin open tab…</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-head"><span class="step">4</span> Power on, then arm<div class="step-sub">arming fires once, then disarms</div></div>
+        <div class="controls">
+          <label class="field">
+            <span>Watch mode</span>
+            <select data-role="mode">
+              <option value="home">Home Only</option>
+              <option value="away">Away Only</option>
+              <option value="both">Both sides</option>
+            </select>
+            <em data-role="modeHint"></em>
+          </label>
+          <label class="field">
+            <span>Delay (ms)</span>
+            <input type="number" data-role="delayMs" min="0" max="60000" step="50" />
+          </label>
+          <label class="switch" title="dry run: detect + log, no clicks">
+            <input type="checkbox" data-role="dryRun" />
+            <span>Dry run</span>
+          </label>
+          <button class="btn power" data-action="power" data-role="power">OFF</button>
+        </div>
+
+        <div class="fire-row">
+          <button class="btn arm" data-action="arm" data-role="arm">Arm single-shot</button>
+          <button class="btn" data-action="test-click">Test click</button>
+          <button class="btn ghost" data-action="clear-log">Clear log</button>
+        </div>
+        <p class="blockers" data-role="blockers" hidden></p>
+
+        <div class="readout">
+          <div><span class="k">Now</span> <b data-role="now">—</b></div>
+          <div><span class="k">Prev</span> <b data-role="prev">—</b></div>
+          <div><span class="k">Last</span> <b data-role="lastAt">—</b></div>
+        </div>
+
+        <ol class="log" data-role="log"></ol>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

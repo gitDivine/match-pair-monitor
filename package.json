@@ -1,0 +1,19 @@
+{
+  "name": "match-pair-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local, site-agnostic multi-match live monitor with isolated match pairs and background two-step click executor.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "attach-test": "node scripts/attach-test.js",
+    "selftest": "node scripts/selftest.js",
+    "e2e": "node scripts/e2e-live.js",
+    "probe": "node scripts/probe-site.js",
+    "ui-smoke": "node scripts/ui-smoke.js"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1",
+    "ws": "^8.23.4"
+  }
+}

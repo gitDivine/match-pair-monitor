@@ -1,0 +1,15 @@
+node_modules/
+zones/
+*.log
+config.json.backup
+.selftest-profile/
+config.selftest-backup.json
+*.out
+*.err
+*.result
+st.log
+b1.json
+b2.json
+
+ui-card.png
+shot-*.png
