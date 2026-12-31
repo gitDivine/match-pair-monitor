@@ -50,26 +50,8 @@ wss.on('connection', (socket) => {
 store.onChange((pair, kind) => {
   send('pair', { kind, pair });
   send('counters', store.publicState());
-  if (kind === 'bump') scheduleRestart(pair.id);
+  if (kind === 'bump') watcher.scheduleRestart(pair.id);
 });
-
-const restartTimers = new Map();
-function scheduleRestart(pairId) {
-  clearTimeout(restartTimers.get(pairId));
-  restartTimers.set(
-    pairId,
-    setTimeout(async () => {
-      restartTimers.delete(pairId);
-      const pair = store.get(pairId);
-      if (!pair) return;
-      if (pair.power !== 'ON') {
-        watcher.stop(pairId, { status: 'OFF' });
-        return;
-      }
-      await watcher.restart(pair);
-    }, 120)
-  );
-}
 
 bridge.on('state', () => send('browser', browserInfo()));
 bridge.on('nav', (tabId) => {

@@ -144,9 +144,10 @@ you start yourself only gets those if you put them on its command line.
 
 The target-zone readout on a card is one extra read per pair every 500 ms against
 the target tab, and it stands down completely while a sequence runs, so a fire
-never queues behind it. Measured worst case with the echo live was 64 ms against
-45-96 ms without it - inside the noise. `MPM_NO_TARGET_READ=1` turns it off if you
-would rather not have the extra evaluate at all.
+never queues behind it. Measured back to back on the same machine, hidden-tab
+worst was 61 ms with the echo live and 59 ms with `MPM_NO_TARGET_READ=1` - the
+read is free to within the noise. Set `MPM_NO_TARGET_READ=1` if you would rather
+not have the extra evaluate at all.
 
 ## How many pairs
 

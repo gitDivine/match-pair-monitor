@@ -136,6 +136,11 @@ async function main() {
   console.log('\n[B] toggling OFF between the two steps');
   const c = await setup('C', 1, 0, { delayMs: 1400 });
   check('C reaches a baseline', await waitFor(() => Boolean(store.get(c.id).lastDetected)));
+  // The zone writes in setup() queue a restart; it must not arrive after the
+  // baseline, because a fresh runtime re-baselines and eats the next increase.
+  await sleep(250);
+  check('no second watcher start stole the baseline', kinds(c.id).filter((k) => k === 'watch').length === 1,
+    `watch entries=${kinds(c.id).filter((k) => k === 'watch').length}`);
 
   await pages[2].evaluate(() => { document.getElementById('h').textContent = '4'; });
   const detectedC = await waitFor(() => fireCount(c.id) > 0, 6000);
