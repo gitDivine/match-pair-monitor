@@ -22,6 +22,7 @@ const PORT = 3124;
 const CDP = 'http://127.0.0.1:9344';
 const PROFILE = path.join(os.tmpdir(), 'mpm-flags-note-profile');
 const FLAGS = ['--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding'];
+const FEATURES = ['AutomaticTabDiscarding', 'CalculateNativeWinOcclusion'];
 
 const results = [];
 function check(name, ok, detail) {
@@ -36,7 +37,7 @@ function chrome(withFlags) {
   } catch {
     /* a chrome that is still shutting down holds the dir; the next launch reuses it */
   }
-  const proc = spawn(CHROME, [`--remote-debugging-port=${new URL(CDP).port}`, `--user-data-dir=${PROFILE}`, '--no-first-run', '--no-default-browser-check', ...(withFlags ? FLAGS : []), 'about:blank'], {
+  const proc = spawn(CHROME, [`--remote-debugging-port=${new URL(CDP).port}`, `--user-data-dir=${PROFILE}`, '--no-first-run', '--no-default-browser-check', ...(withFlags ? [...FLAGS, `--disable-features=${FEATURES.join(',')}`] : []), 'about:blank'], {
     stdio: 'ignore',
     detached: false
   });
@@ -139,7 +140,12 @@ async function browserFromServer(expectNote = true) {
     check('connect snapshot carries a throttle note', Boolean(bare.info && bare.info.throttleNote), bare.info && bare.info.throttleNote);
     check(
       'the note names the missing switches, not just "something is missing"',
-      Boolean(bare.info && FLAGS.every((f) => String(bare.info.throttleNote).includes(f))),
+      Boolean(bare.info && [...FLAGS, ...FEATURES].every((f) => String(bare.info.throttleNote).includes(f))),
+      bare.info && bare.info.throttleNote
+    );
+    check(
+      'both feature names share one --disable-features switch, since Chrome keeps only the last',
+      Boolean(bare.info && String(bare.info.throttleNote).includes(`--disable-features=${FEATURES.join(',')}`)),
       bare.info && bare.info.throttleNote
     );
   } finally {
