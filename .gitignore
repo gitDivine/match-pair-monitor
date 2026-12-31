@@ -4,6 +4,7 @@ zones/
 config.json.backup
 .selftest-profile/
 config.selftest-backup.json
+config.ui-backup.json
 *.out
 *.err
 *.result

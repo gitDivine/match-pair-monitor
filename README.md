@@ -152,11 +152,17 @@ not have the extra evaluate at all.
 ## How many pairs
 
 There is no built-in cap. Every pair is independent: its own windows, its own
-generation, its own log. What limits you in practice is RAM: a pair wants one
-Chrome per page (see above), and a Chrome with one tab costs roughly 200-300 MB,
-so a pair costs about 0.5 GB. On 16 GB, with the app and your other work on the
-machine, 5-8 pairs is the honest range - the tenth card is where the OS starts
-swapping and everything slows down together.
+generation, its own log. What limits you in practice is RAM: a page is a renderer
+process of roughly 200-300 MB once the site is loaded, so a pair costs about
+0.5 GB. On 16 GB, with the app and your other work on the machine, 5-8 pairs is
+the honest range - the tenth card is where the OS starts swapping and everything
+slows down together.
+
+All pairs share one Chrome. A separate browser per pair was measured as
+unnecessary: what keeps a hidden tab fast is focus emulation plus an active
+lifecycle (`Emulation.setFocusEmulationEnabled`, `Page.setWebLifecycleState`),
+both applied per tab at start, and a hidden pair still answers in 51-61 ms inside
+the shared browser. `MPM_NO_PIN=1` drops the pinning for comparison.
 
 - Watch one book per window. Ten pages of one heavy site cost more than ten light
   ones.
