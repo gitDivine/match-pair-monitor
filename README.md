@@ -152,11 +152,27 @@ not have the extra evaluate at all.
 ## How many pairs
 
 There is no built-in cap. Every pair is independent: its own windows, its own
-generation, its own log. What limits you in practice is RAM: a page is a renderer
-process of roughly 200-300 MB once the site is loaded, so a pair costs about
-0.5 GB. On 16 GB, with the app and your other work on the machine, 5-8 pairs is
-the honest range - the tenth card is where the OS starts swapping and everything
-slows down together.
+generation, its own log. Measured, not guessed (`npm run stress`, ten pairs in
+one Chrome, three rounds in which every pair was made to fire in the same
+instant): about 155-160 MB per pair - 407 MB with an empty browser, 2 GB at ten
+pairs - and 113/113 checks green, meaning every pair fired exactly once, on its
+own target, with no aborts, and the readout came back on every card.
+
+So ten pairs is fine on 16 GB. RAM is not the wall the first estimate in this
+file claimed. What actually grows with the count:
+
+- RAM per pair on a real book is higher than on the fixture, which is a bare
+  page. Budget 300-400 MB for a loaded bookmaker tab pair: ten pairs is around
+  half of 16 GB, twenty pairs is where it gets tight.
+- A burst on *all* pairs at once stretches latency. One pair is tens of
+  milliseconds, but ten simultaneous detections queue: across 60 detections in
+  ten-pair bursts the median detect-to-click was 521 ms, p95 740 ms, worst 848 ms.
+  The fixture contributes a 700 ms floor of its own here because its score only
+  moves when the page re-polls, so real books with pushed updates should sit
+  lower.
+- The readout is not free at that width: in the same one-round shape, ten pairs
+  measured a 610 ms median with it on against 451 ms with `MPM_NO_TARGET_READ=1`.
+  If you run very wide, turn it off; detection never depends on it.
 
 All pairs share one Chrome. A separate browser per pair was measured as
 unnecessary: what keeps a hidden tab fast is focus emulation plus an active
@@ -205,8 +221,9 @@ the pair stays armed and ready for the next real increase.
 | `npm run selftest` | end-to-end proof of isolation, mid-sequence abort, reload re-baseline and dry run (uses its own profile/port) |
 | `npm run ui-smoke` | drives the dashboard headlessly: add, label, reload, power, arm guard, kill, delete, and saves `ui-card.png` so the card can be eyeballed. Wipes existing pairs (also via its emergency-stop check), needs the server running |
 | `npm run latency` | measures detection-to-click latency on a throwaway page in two throwaway Chromes (9334/9335): a front sample, then five samples with the watched window pushed behind another window. Prints `PASS`/`FAIL` against a 500 ms budget. Set `MPM_LAT_DEBUG=lat.click.log` for a per-attempt trace, `MPM_NO_PIN=1` to compare without pinning |
+| `npm run stress` | ten pairs on the fixture at once, own browser and port: half-board bursts, then whole-board bursts, repeated. Checks exact click counts per port, cross-port silence, no aborts, every sequence reaching `done`, and the readout returning, while sampling the Chrome's working set. `STRESS_PAIRS=12` to widen, `STRESS_ROUNDS=4` to lengthen, `STRESS_NO_RAM=1` to drop the sampler (it lifts latency by itself) |
 
-Both `e2e`, `latency` and `ui-smoke` print `PASS`/`FAIL` per check and exit
+Both `e2e`, `latency`, `stress` and `ui-smoke` print `PASS`/`FAIL` per check and exit
 non-zero on any failure.
 
 ## Files

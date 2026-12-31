@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T09:36:38.559Z",
+  "updatedAt": "2026-12-31T11:06:34.717Z",
   "pairs": [
     {
-      "id": "23b4cfa6-6314-4cd4-a95a-88ecb38eeb41",
+      "id": "25fdfd9d-2e1d-40a0-84d2-5c7e0eff2fa3",
       "label": "Pair 1",
       "generation": 11,
       "power": "OFF",
@@ -12,12 +12,12 @@
       "mode": "both",
       "note": "",
       "delayMs": 250,
-      "sourceUrl": "http://127.0.0.1:4101/?run=mybdd07l",
-      "targetUrl": "http://127.0.0.1:4101/target?run=mybdd07l",
-      "sourceTabId": "a1194c3d04aa2b81",
-      "targetTabId": "0a5d6d7dfedc4b23",
+      "sourceUrl": "http://127.0.0.1:4101/?run=mybgkpqx",
+      "targetUrl": "http://127.0.0.1:4101/target?run=mybgkpqx",
+      "sourceTabId": "895aee34cbf1fca5",
+      "targetTabId": "e796a5aa398a36a2",
       "watchZone": {
-        "tabId": "a1194c3d04aa2b81",
+        "tabId": "895aee34cbf1fca5",
         "x": 25,
         "y": 92,
         "width": 674,
@@ -26,10 +26,10 @@
         "centerY": 119,
         "vw": 1034,
         "vh": 613,
-        "capturedAt": "2026-12-31T09:36:23.343Z"
+        "capturedAt": "2026-12-31T11:06:20.383Z"
       },
       "clickZone1": {
-        "tabId": "0a5d6d7dfedc4b23",
+        "tabId": "e796a5aa398a36a2",
         "x": 33,
         "y": 76,
         "width": 100,
@@ -38,156 +38,154 @@
         "centerY": 131,
         "vw": 1034,
         "vh": 613,
-        "capturedAt": "2026-12-31T09:36:25.478Z"
+        "capturedAt": "2026-12-31T11:06:21.951Z"
       },
       "clickZone2": null,
       "lastDetected": {
-        "at": "2026-12-31T09:36:38.159Z",
-        "home": 6,
+        "at": "2026-12-31T11:06:34.552Z",
+        "home": 4,
         "away": 5
       },
       "previousDetected": {
-        "at": "2026-12-31T09:36:37.905Z",
-        "home": 6,
+        "at": "2026-12-31T11:06:34.278Z",
+        "home": 4,
         "away": 4
       },
       "lastRead": {
-        "at": "2026-12-31T09:36:37.905Z",
+        "at": "2026-12-31T11:06:34.278Z",
         "count": 2,
         "values": [
-          6,
+          4,
           5
         ],
-        "text": "numbers detected (6, 5)"
+        "text": "numbers detected (4, 5)"
       },
-      "lastTargetRead": null,
+      "lastTargetRead": {
+        "at": "2026-12-31T11:06:33.919Z",
+        "text": "BET 1 1"
+      },
       "lastEvent": {
-        "at": "2026-12-31T09:36:38.389Z",
+        "at": "2026-12-31T11:06:34.566Z",
         "generation": 10,
-        "kind": "error",
-        "message": "watched tab was closed"
+        "kind": "done",
+        "message": "sequence complete in 288ms (single click, no Click Zone 2)",
+        "detectedAt": "2026-12-31T11:06:34.278Z",
+        "totalMs": 288
       },
       "log": [
         {
-          "at": "2026-12-31T09:36:22.431Z",
+          "at": "2026-12-31T11:06:19.610Z",
           "generation": 3,
           "kind": "attach",
-          "message": "pinned source tab to http://127.0.0.1:4101/?run=mybdd07l"
+          "message": "pinned source tab to http://127.0.0.1:4101/?run=mybgkpqx"
         },
         {
-          "at": "2026-12-31T09:36:22.477Z",
+          "at": "2026-12-31T11:06:19.642Z",
           "generation": 3,
           "kind": "attach",
-          "message": "pinned target tab to http://127.0.0.1:4101/target?run=mybdd07l"
+          "message": "pinned target tab to http://127.0.0.1:4101/target?run=mybgkpqx"
         },
         {
-          "at": "2026-12-31T09:36:26.604Z",
+          "at": "2026-12-31T11:06:22.957Z",
           "generation": 7,
           "kind": "arm",
           "message": "armed single-shot (both)"
         },
         {
-          "at": "2026-12-31T09:36:26.742Z",
+          "at": "2026-12-31T11:06:23.101Z",
           "generation": 7,
           "kind": "watch",
-          "message": "watching (both) in tab a1194c3d04aa2b81"
+          "message": "watching (both) in tab 895aee34cbf1fca5"
         },
         {
-          "at": "2026-12-31T09:36:28.754Z",
+          "at": "2026-12-31T11:06:25.223Z",
           "generation": 7,
           "kind": "detected",
           "message": "increase detected -> fire step 1 (delay 250ms)",
-          "detectedAt": "2026-12-31T09:36:28.753Z",
+          "detectedAt": "2026-12-31T11:06:25.222Z",
           "totalMs": 0
         },
         {
-          "at": "2026-12-31T09:36:28.828Z",
+          "at": "2026-12-31T11:06:25.280Z",
           "generation": 7,
           "kind": "click1",
           "message": "click 1 at (83,131) -> <b> 0",
-          "detectedAt": "2026-12-31T09:36:28.753Z",
-          "click1At": "2026-12-31T09:36:28.828Z",
-          "totalMs": 73
+          "detectedAt": "2026-12-31T11:06:25.222Z",
+          "click1At": "2026-12-31T11:06:25.280Z",
+          "totalMs": 56
         },
         {
-          "at": "2026-12-31T09:36:29.084Z",
+          "at": "2026-12-31T11:06:25.536Z",
           "generation": 7,
           "kind": "done",
-          "message": "sequence complete in 329ms (single click, no Click Zone 2)",
-          "detectedAt": "2026-12-31T09:36:28.753Z",
-          "totalMs": 329
+          "message": "sequence complete in 312ms (single click, no Click Zone 2)",
+          "detectedAt": "2026-12-31T11:06:25.222Z",
+          "totalMs": 312
         },
         {
-          "at": "2026-12-31T09:36:30.576Z",
+          "at": "2026-12-31T11:06:27.673Z",
           "generation": 8,
           "kind": "arm",
           "message": "armed single-shot (both)"
         },
         {
-          "at": "2026-12-31T09:36:30.714Z",
+          "at": "2026-12-31T11:06:27.815Z",
           "generation": 8,
           "kind": "watch",
-          "message": "watching (both) in tab a1194c3d04aa2b81"
+          "message": "watching (both) in tab 895aee34cbf1fca5"
         },
         {
-          "at": "2026-12-31T09:36:33.512Z",
+          "at": "2026-12-31T11:06:29.628Z",
           "generation": 9,
           "kind": "watch",
-          "message": "watching (both) in tab a1194c3d04aa2b81"
+          "message": "watching (both) in tab 895aee34cbf1fca5"
         },
         {
-          "at": "2026-12-31T09:36:36.281Z",
+          "at": "2026-12-31T11:06:33.251Z",
           "generation": 10,
           "kind": "arm",
           "message": "armed single-shot (both)"
         },
         {
-          "at": "2026-12-31T09:36:36.418Z",
+          "at": "2026-12-31T11:06:33.403Z",
           "generation": 10,
           "kind": "watch",
-          "message": "watching (both) in tab a1194c3d04aa2b81"
+          "message": "watching (both) in tab 895aee34cbf1fca5"
         },
         {
-          "at": "2026-12-31T09:36:37.905Z",
+          "at": "2026-12-31T11:06:34.278Z",
           "generation": 10,
           "kind": "detected",
           "message": "increase detected -> fire step 1 (delay 250ms)",
-          "detectedAt": "2026-12-31T09:36:37.905Z",
+          "detectedAt": "2026-12-31T11:06:34.278Z",
           "totalMs": 0
         },
         {
-          "at": "2026-12-31T09:36:37.945Z",
+          "at": "2026-12-31T11:06:34.312Z",
           "generation": 10,
           "kind": "click1",
           "message": "click 1 at (83,131) -> <b> 1",
-          "detectedAt": "2026-12-31T09:36:37.905Z",
-          "click1At": "2026-12-31T09:36:37.945Z",
-          "totalMs": 40
+          "detectedAt": "2026-12-31T11:06:34.278Z",
+          "click1At": "2026-12-31T11:06:34.312Z",
+          "totalMs": 34
         },
         {
-          "at": "2026-12-31T09:36:38.211Z",
+          "at": "2026-12-31T11:06:34.566Z",
           "generation": 10,
           "kind": "done",
-          "message": "sequence complete in 306ms (single click, no Click Zone 2)",
-          "detectedAt": "2026-12-31T09:36:37.905Z",
-          "totalMs": 306
-        },
-        {
-          "at": "2026-12-31T09:36:38.389Z",
-          "generation": 10,
-          "kind": "error",
-          "message": "watched tab was closed"
+          "message": "sequence complete in 288ms (single click, no Click Zone 2)",
+          "detectedAt": "2026-12-31T11:06:34.278Z",
+          "totalMs": 288
         }
       ],
-      "createdAt": "2026-12-31T09:36:22.232Z",
-      "updatedAt": "2026-12-31T09:36:38.341Z",
-      "status": "OFF",
+      "createdAt": "2026-12-31T11:06:19.372Z",
+      "updatedAt": "2026-12-31T11:06:34.665Z",
+      "status": "IDLE",
       "watchPreview": null,
-      "click1Preview": null,
-      "lastError": "watched tab closed"
+      "click1Preview": null
     },
     {
-      "id": "5ab9ff5b-6ab1-4a7a-b61f-ec6b13930abb",
+      "id": "3eea39df-699a-4b43-8e2a-ba9f4d180f95",
       "label": "Pair 2",
       "generation": 9,
       "power": "OFF",
@@ -196,12 +194,12 @@
       "mode": "both",
       "note": "",
       "delayMs": 250,
-      "sourceUrl": "http://127.0.0.1:4102/?run=mybdd07l",
-      "targetUrl": "http://127.0.0.1:4102/target?run=mybdd07l",
-      "sourceTabId": "82375ce5738e583d",
-      "targetTabId": "9e7c67278c675ac8",
+      "sourceUrl": "http://127.0.0.1:4102/?run=mybgkpqx",
+      "targetUrl": "http://127.0.0.1:4102/target?run=mybgkpqx",
+      "sourceTabId": "4fb7ad823bed2167",
+      "targetTabId": "98a94799ad7b3250",
       "watchZone": {
-        "tabId": "82375ce5738e583d",
+        "tabId": "4fb7ad823bed2167",
         "x": 25,
         "y": 92,
         "width": 674,
@@ -210,10 +208,10 @@
         "centerY": 119,
         "vw": 1034,
         "vh": 613,
-        "capturedAt": "2026-12-31T09:36:24.174Z"
+        "capturedAt": "2026-12-31T11:06:21.001Z"
       },
       "clickZone1": {
-        "tabId": "9e7c67278c675ac8",
+        "tabId": "98a94799ad7b3250",
         "x": 33,
         "y": 76,
         "width": 100,
@@ -222,138 +220,148 @@
         "centerY": 131,
         "vw": 1034,
         "vh": 613,
-        "capturedAt": "2026-12-31T09:36:26.117Z"
+        "capturedAt": "2026-12-31T11:06:22.466Z"
       },
       "clickZone2": null,
       "lastDetected": {
-        "at": "2026-12-31T09:36:35.991Z",
-        "home": 5,
-        "away": 7
+        "at": "2026-12-31T11:06:32.950Z",
+        "home": 4,
+        "away": 5
       },
       "previousDetected": {
-        "at": "2026-12-31T09:36:35.471Z",
-        "home": 5,
-        "away": 6
+        "at": "2026-12-31T11:06:32.389Z",
+        "home": 4,
+        "away": 4
       },
       "lastRead": {
-        "at": "2026-12-31T09:36:35.470Z",
+        "at": "2026-12-31T11:06:32.389Z",
         "count": 2,
         "values": [
-          5,
-          7
+          4,
+          5
         ],
-        "text": "numbers detected (5, 7)"
+        "text": "numbers detected (4, 5)"
       },
-      "lastTargetRead": null,
+      "lastTargetRead": {
+        "at": "2026-12-31T11:06:33.176Z",
+        "text": "BET 1 2"
+      },
       "lastEvent": {
-        "at": "2026-12-31T09:36:38.427Z",
+        "at": "2026-12-31T11:06:33.053Z",
         "generation": 8,
-        "kind": "error",
-        "message": "watched tab was closed"
+        "kind": "done",
+        "message": "sequence complete in 664ms (single click, no Click Zone 2)",
+        "detectedAt": "2026-12-31T11:06:32.389Z",
+        "totalMs": 664
       },
       "log": [
         {
-          "at": "2026-12-31T09:36:22.516Z",
+          "at": "2026-12-31T11:06:19.704Z",
           "generation": 3,
           "kind": "attach",
-          "message": "pinned source tab to http://127.0.0.1:4102/?run=mybdd07l"
+          "message": "pinned source tab to http://127.0.0.1:4102/?run=mybgkpqx"
         },
         {
-          "at": "2026-12-31T09:36:22.566Z",
+          "at": "2026-12-31T11:06:19.756Z",
           "generation": 3,
           "kind": "attach",
-          "message": "pinned target tab to http://127.0.0.1:4102/target?run=mybdd07l"
+          "message": "pinned target tab to http://127.0.0.1:4102/target?run=mybgkpqx"
         },
         {
-          "at": "2026-12-31T09:36:26.618Z",
+          "at": "2026-12-31T11:06:22.972Z",
           "generation": 7,
           "kind": "arm",
           "message": "armed single-shot (both)"
         },
         {
-          "at": "2026-12-31T09:36:26.751Z",
+          "at": "2026-12-31T11:06:23.102Z",
           "generation": 7,
           "kind": "watch",
-          "message": "watching (both) in tab 82375ce5738e583d"
+          "message": "watching (both) in tab 4fb7ad823bed2167"
         },
         {
-          "at": "2026-12-31T09:36:29.568Z",
+          "at": "2026-12-31T11:06:26.269Z",
           "generation": 7,
           "kind": "detected",
           "message": "increase detected -> fire step 1 (delay 250ms)",
-          "detectedAt": "2026-12-31T09:36:29.568Z",
+          "detectedAt": "2026-12-31T11:06:26.268Z",
           "totalMs": 0
         },
         {
-          "at": "2026-12-31T09:36:29.765Z",
+          "at": "2026-12-31T11:06:26.384Z",
           "generation": 7,
           "kind": "click1",
           "message": "click 1 at (83,131) -> <b> 0",
-          "detectedAt": "2026-12-31T09:36:29.568Z",
-          "click1At": "2026-12-31T09:36:29.765Z",
-          "totalMs": 197
+          "detectedAt": "2026-12-31T11:06:26.268Z",
+          "click1At": "2026-12-31T11:06:26.384Z",
+          "totalMs": 115
         },
         {
-          "at": "2026-12-31T09:36:30.017Z",
+          "at": "2026-12-31T11:06:26.639Z",
           "generation": 7,
           "kind": "done",
-          "message": "sequence complete in 449ms (single click, no Click Zone 2)",
-          "detectedAt": "2026-12-31T09:36:29.568Z",
-          "totalMs": 449
+          "message": "sequence complete in 370ms (single click, no Click Zone 2)",
+          "detectedAt": "2026-12-31T11:06:26.268Z",
+          "totalMs": 370
         },
         {
-          "at": "2026-12-31T09:36:32.429Z",
+          "at": "2026-12-31T11:06:29.510Z",
           "generation": 8,
           "kind": "arm",
           "message": "armed single-shot (both)"
         },
         {
-          "at": "2026-12-31T09:36:33.466Z",
-          "generation": 8,
-          "kind": "watch",
-          "message": "watching (both) in tab 82375ce5738e583d"
+          "at": "2026-12-31T11:06:29.551Z",
+          "generation": 7,
+          "kind": "reconnect",
+          "message": "page reloaded - re-attaching watcher"
         },
         {
-          "at": "2026-12-31T09:36:35.471Z",
+          "at": "2026-12-31T11:06:29.596Z",
+          "generation": 7,
+          "kind": "reconnect",
+          "message": "digits back in watch zone - re-baselined"
+        },
+        {
+          "at": "2026-12-31T11:06:29.658Z",
+          "generation": 8,
+          "kind": "watch",
+          "message": "watching (both) in tab 4fb7ad823bed2167"
+        },
+        {
+          "at": "2026-12-31T11:06:32.389Z",
           "generation": 8,
           "kind": "detected",
           "message": "increase detected -> fire step 1 (delay 250ms)",
-          "detectedAt": "2026-12-31T09:36:35.471Z",
+          "detectedAt": "2026-12-31T11:06:32.389Z",
           "totalMs": 0
         },
         {
-          "at": "2026-12-31T09:36:35.860Z",
+          "at": "2026-12-31T11:06:32.797Z",
           "generation": 8,
           "kind": "click1",
           "message": "click 1 at (83,131) -> <b> 1",
-          "detectedAt": "2026-12-31T09:36:35.471Z",
-          "click1At": "2026-12-31T09:36:35.860Z",
-          "totalMs": 388
+          "detectedAt": "2026-12-31T11:06:32.389Z",
+          "click1At": "2026-12-31T11:06:32.797Z",
+          "totalMs": 408
         },
         {
-          "at": "2026-12-31T09:36:36.115Z",
+          "at": "2026-12-31T11:06:33.053Z",
           "generation": 8,
           "kind": "done",
-          "message": "sequence complete in 643ms (single click, no Click Zone 2)",
-          "detectedAt": "2026-12-31T09:36:35.471Z",
-          "totalMs": 643
-        },
-        {
-          "at": "2026-12-31T09:36:38.427Z",
-          "generation": 8,
-          "kind": "error",
-          "message": "watched tab was closed"
+          "message": "sequence complete in 664ms (single click, no Click Zone 2)",
+          "detectedAt": "2026-12-31T11:06:32.389Z",
+          "totalMs": 664
         }
       ],
-      "createdAt": "2026-12-31T09:36:22.251Z",
-      "updatedAt": "2026-12-31T09:36:38.345Z",
-      "status": "OFF",
+      "createdAt": "2026-12-31T11:06:19.393Z",
+      "updatedAt": "2026-12-31T11:06:34.668Z",
+      "status": "IDLE",
       "watchPreview": null,
-      "click1Preview": null,
-      "lastError": "watched tab closed"
+      "click1Preview": null
     },
     {
-      "id": "303265d9-77eb-4159-8c3d-a9c1384234da",
+      "id": "d5036ca5-14bb-4560-9916-7f8304688081",
       "label": "Pair 3",
       "generation": 8,
       "power": "OFF",
@@ -362,12 +370,12 @@
       "mode": "both",
       "note": "",
       "delayMs": 250,
-      "sourceUrl": "http://127.0.0.1:4101/?run=mybdd07l",
-      "targetUrl": "http://127.0.0.1:4101/target?run=mybdd07l",
-      "sourceTabId": "a1194c3d04aa2b81",
-      "targetTabId": "0a5d6d7dfedc4b23",
+      "sourceUrl": "http://127.0.0.1:4101/?run=mybgkpqx",
+      "targetUrl": "http://127.0.0.1:4101/target?run=mybgkpqx",
+      "sourceTabId": "895aee34cbf1fca5",
+      "targetTabId": "e796a5aa398a36a2",
       "watchZone": {
-        "tabId": "a1194c3d04aa2b81",
+        "tabId": "895aee34cbf1fca5",
         "x": 25,
         "y": 218,
         "width": 674,
@@ -376,10 +384,10 @@
         "centerY": 230,
         "vw": 1034,
         "vh": 613,
-        "capturedAt": "2026-12-31T09:36:24.745Z"
+        "capturedAt": "2026-12-31T11:06:21.447Z"
       },
       "clickZone1": {
-        "tabId": "0a5d6d7dfedc4b23",
+        "tabId": "e796a5aa398a36a2",
         "x": 155,
         "y": 76,
         "width": 100,
@@ -388,97 +396,95 @@
         "centerY": 131,
         "vw": 1034,
         "vh": 613,
-        "capturedAt": "2026-12-31T09:36:26.530Z"
+        "capturedAt": "2026-12-31T11:06:22.882Z"
       },
       "clickZone2": null,
       "lastDetected": {
-        "at": "2026-12-31T09:36:30.426Z",
-        "home": 35,
-        "away": 35
+        "at": "2026-12-31T11:06:27.447Z",
+        "home": 33,
+        "away": 33
       },
       "previousDetected": {
-        "at": "2026-12-31T09:36:30.182Z",
-        "home": 34,
-        "away": 34
+        "at": "2026-12-31T11:06:27.274Z",
+        "home": 32,
+        "away": 32
       },
       "lastRead": {
-        "at": "2026-12-31T09:36:30.182Z",
+        "at": "2026-12-31T11:06:27.274Z",
         "count": 1,
         "values": [
-          35
+          33
         ],
-        "text": "number detected (35)"
+        "text": "number detected (33)"
       },
-      "lastTargetRead": null,
+      "lastTargetRead": {
+        "at": "2026-12-31T11:06:27.677Z",
+        "text": "BET 2 1"
+      },
       "lastEvent": {
-        "at": "2026-12-31T09:36:38.389Z",
+        "at": "2026-12-31T11:06:27.562Z",
         "generation": 7,
-        "kind": "error",
-        "message": "watched tab was closed"
+        "kind": "done",
+        "message": "sequence complete in 287ms (single click, no Click Zone 2)",
+        "detectedAt": "2026-12-31T11:06:27.274Z",
+        "totalMs": 287
       },
       "log": [
         {
-          "at": "2026-12-31T09:36:22.601Z",
+          "at": "2026-12-31T11:06:19.781Z",
           "generation": 3,
           "kind": "attach",
-          "message": "pinned source tab to http://127.0.0.1:4101/?run=mybdd07l"
+          "message": "pinned source tab to http://127.0.0.1:4101/?run=mybgkpqx"
         },
         {
-          "at": "2026-12-31T09:36:22.672Z",
+          "at": "2026-12-31T11:06:19.809Z",
           "generation": 3,
           "kind": "attach",
-          "message": "pinned target tab to http://127.0.0.1:4101/target?run=mybdd07l"
+          "message": "pinned target tab to http://127.0.0.1:4101/target?run=mybgkpqx"
         },
         {
-          "at": "2026-12-31T09:36:26.635Z",
+          "at": "2026-12-31T11:06:22.990Z",
           "generation": 7,
           "kind": "arm",
           "message": "armed single-shot (both)"
         },
         {
-          "at": "2026-12-31T09:36:26.773Z",
+          "at": "2026-12-31T11:06:23.133Z",
           "generation": 7,
           "kind": "watch",
-          "message": "watching (both) in tab a1194c3d04aa2b81"
+          "message": "watching (both) in tab 895aee34cbf1fca5"
         },
         {
-          "at": "2026-12-31T09:36:30.182Z",
+          "at": "2026-12-31T11:06:27.274Z",
           "generation": 7,
           "kind": "detected",
           "message": "increase detected -> fire step 1 (delay 250ms)",
-          "detectedAt": "2026-12-31T09:36:30.182Z",
+          "detectedAt": "2026-12-31T11:06:27.274Z",
           "totalMs": 0
         },
         {
-          "at": "2026-12-31T09:36:30.230Z",
+          "at": "2026-12-31T11:06:27.313Z",
           "generation": 7,
           "kind": "click1",
           "message": "click 1 at (205,131) -> <b> 0",
-          "detectedAt": "2026-12-31T09:36:30.182Z",
-          "click1At": "2026-12-31T09:36:30.230Z",
-          "totalMs": 47
+          "detectedAt": "2026-12-31T11:06:27.274Z",
+          "click1At": "2026-12-31T11:06:27.313Z",
+          "totalMs": 38
         },
         {
-          "at": "2026-12-31T09:36:30.485Z",
+          "at": "2026-12-31T11:06:27.562Z",
           "generation": 7,
           "kind": "done",
-          "message": "sequence complete in 302ms (single click, no Click Zone 2)",
-          "detectedAt": "2026-12-31T09:36:30.182Z",
-          "totalMs": 302
-        },
-        {
-          "at": "2026-12-31T09:36:38.389Z",
-          "generation": 7,
-          "kind": "error",
-          "message": "watched tab was closed"
+          "message": "sequence complete in 287ms (single click, no Click Zone 2)",
+          "detectedAt": "2026-12-31T11:06:27.274Z",
+          "totalMs": 287
         }
       ],
-      "createdAt": "2026-12-31T09:36:22.266Z",
-      "updatedAt": "2026-12-31T09:36:38.348Z",
-      "status": "OFF",
+      "createdAt": "2026-12-31T11:06:19.408Z",
+      "updatedAt": "2026-12-31T11:06:34.680Z",
+      "status": "IDLE",
       "watchPreview": null,
-      "click1Preview": null,
-      "lastError": "watched tab closed"
+      "click1Preview": null
     }
   ]
 }

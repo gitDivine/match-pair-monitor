@@ -5,6 +5,8 @@ config.json.backup
 .selftest-profile/
 config.selftest-backup.json
 config.ui-backup.json
+.mpm-stress-profile/
+config.stress-backup.json
 *.out
 *.err
 *.result
