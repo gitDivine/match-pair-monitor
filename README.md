@@ -146,9 +146,10 @@ Without the switches a hidden tab degrades in two stages: its timers clamp to
 about one tick per second at once, and after roughly five minutes hidden,
 intensive wake-up throttling hands a chained timer about one wake per *minute*.
 The page then holds a stale view and snaps to the present in one burst when you
-return - the clock jump. Detection itself survives either stage, because the
-watchdog evaluates from the browser process, but the page's own idea of time does
-not.
+return - the clock jump. Detection itself survives either stage: a mutation inside
+the zone still marks that zone dirty even in a clamped tab, and the sweep from the
+browser process collects a zone that has gone quiet. What dies with the switches
+is the page's own idea of time.
 
 The switches are only read at process start, so they are easy to lose without
 noticing: launching a shortcut while Chrome is already running just opens a tab in
@@ -190,45 +191,65 @@ replaced: a `pointer-events: none` overlay, a pinned header or a hover tooltip a
 sit above the number and made it read empty, intermittently, depending on where
 the pointer happened to be - which is what made the misses look random.
 
-The target-zone readout on a card is one extra read per pair every 500 ms against
-the target tab, and it stands down completely while a sequence runs, so a fire
-never queues behind it. Measured back to back on the same machine, hidden-tab
-worst was 61 ms with the echo live and 59 ms with `MPM_NO_TARGET_READ=1` - the
-read is free to within the noise. Set `MPM_NO_TARGET_READ=1` if you would rather
-not have the extra evaluate at all.
+The target-zone readout on a card is one extra read per pair, on an idle cadence
+that stretches with the pair count (500 ms flat, 45 ms times the pair count once
+there are more than eleven, so 900 ms at twenty). It stands down completely while
+a sequence runs - on *any* pair - so a fire never queues behind it. Measured back
+to back on the same machine, hidden-tab worst was 61 ms with the echo live and
+59 ms with `MPM_NO_TARGET_READ=1`; the read is free to within the noise. Set
+`MPM_NO_TARGET_READ=1` if you would rather not have the extra evaluate at all.
 
 ## How many pairs
 
 There is no built-in cap. Every pair is independent: its own windows, its own
-generation, its own log. Measured, not guessed (`npm run stress`, ten pairs in
-one Chrome, three rounds in which every pair was made to fire in the same
-instant): about 160-165 MB per pair - 410 MB with an empty browser, 2 GB at ten
-pairs (two runs: 161 and 165 MB/pair) - and 113/113 checks green, meaning every
-pair fired exactly once, on its own target, with no aborts, and the readout came
-back on every card.
+generation, its own log. What used to make a wide board slow was the watchdog
+shape: every pair was force-scanned eight times a second whether or not anything
+had moved, so twenty pairs meant 160 full zone walks a second, and the click path
+queued behind them.
 
-So ten pairs is fine on 16 GB. RAM is not the wall the first estimate in this
-file claimed. What actually grows with the count:
+Since then the page owns the decision. Its observer marks only mutations that
+actually intersect a Watch Zone, an in-place rewrite that leaves the text
+identical is dropped before any collect happens, and the sweep from the browser
+process is capped at six pairs per tick (oldest first) and only touches a pair
+that is dirty or that has gone quiet for 900 ms - the liveness guarantee for
+clamped or frozen tabs. The click path stopped waiting on an ack per synthesized
+event as well: the three input events are queued back to back over a cached CDP
+channel and only the release is awaited, and the stamp, the point description and
+the viewport read now share two evaluates instead of four.
 
-- RAM per pair on a real book is higher than on the fixture, which is a bare
-  page. Budget 300-400 MB for a loaded bookmaker tab pair: ten pairs is around
-  half of 16 GB, twenty pairs is where it gets tight.
-- A burst on *all* pairs at once stretches latency. One pair is tens of
-  milliseconds, but ten simultaneous detections queue: across 60 detections in
-  ten-pair bursts the median detect-to-click was 368-517 ms, p95 786-861 ms,
-  worst 837-1161 ms (two runs).
-  The fixture contributes a 700 ms floor of its own here because its score only
-  moves when the page re-polls, so real books with pushed updates should sit
-  lower.
-- The readout is not free at that width: in the same one-round shape, ten pairs
-  measured a 610 ms median with it on against 451 ms with `MPM_NO_TARGET_READ=1`.
-  If you run very wide, turn it off; detection never depends on it.
+Measured on a four-core box, `npm run stress` in bursts where every pair is made
+to fire in the same instant:
+
+- ten pairs, three rounds: 113/113 checks green, detect-to-click p50 375 ms, p95
+  696 ms, worst 822 ms - against p50 368-517, p95 786-861, worst 837-1161 before
+  the change, on the same box. Inside that total the app's own share is about
+  60 ms: the fixture contributes a ~350 ms floor on average because its score only
+  moves when the page re-polls.
+- twenty pairs, two rounds: 116/116 checks green, every pair fired exactly once on
+  its own target, p50 523 ms, p95 1053 ms, worst 1207 ms. App-side share was
+  ~100 ms (report to click 27 ms, input dispatch 49 ms, delivery proof 23 ms) -
+  the rest is fixture floor plus four cores sharing twenty renderers.
+
+So the wall is CPU, not the app. Rough guide, one pair at a time in simultaneous
+bursts: 8-12 pairs comfortable on four logical cores, and scale from there with
+the core count. Twenty runs and stays correct, but the tail doubles. RAM is a
+separate limit: about 75 MB per pair on the bare fixture, 300-400 MB for a loaded
+bookmaker tab pair, so ten pairs is around half of 16 GB and twenty is where that
+gets tight too.
+
+To find your own number, run `STRESS_PAIRS=<n> npm run stress` and read the three
+segment lines with `MPM_LAT_DEBUG=lat.log` set: `report->stamp` is detection
+hand-off, `send` is the input dispatch, `verify` is the delivery proof. If `send`
+or `verify` p95 passes a few hundred milliseconds you are past the machine's
+comfortable width - drop pairs, or turn the card readout off.
 
 All pairs share one Chrome. A separate browser per pair was measured as
 unnecessary: what keeps a hidden tab fast is focus emulation plus an active
 lifecycle (`Emulation.setFocusEmulationEnabled`, `Page.setWebLifecycleState`),
 both applied per tab at start, and a hidden pair still answers in 51-61 ms inside
-the shared browser. `MPM_NO_PIN=1` drops the pinning for comparison.
+the shared browser. `MPM_NO_PIN=1` drops the pinning for comparison. One process
+per tab is not something to arrange either: Chrome already hands every tab its own
+renderer here (ten tabs, ten renderers, with and without `--process-per-tab`).
 
 - Watch one book per window. Ten pages of one heavy site cost more than ten light
   ones.
