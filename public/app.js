@@ -44,6 +44,8 @@ function setLink(info) {
   if (info.state === 'connected') {
     linkDot.className = 'dot on';
     linkState.textContent = `${info.mode === 'cdp' ? 'attached to Chrome (CDP)' : 'persistent profile'} · single default context`;
+    if (info.throttleNote) linkState.textContent += ' · throttling flags missing (hover)';
+    linkState.title = info.throttleNote || '';
   } else if (info.state === 'connecting') {
     linkDot.className = 'dot';
     linkState.textContent = 'connecting…';
@@ -145,12 +147,19 @@ function syncCard(card, pair) {
   // Mirror of what the target zone currently says. Absent until a zone exists;
   // the text comes from the page, never from the click path.
   const readEl = card.querySelector('[data-role="click1Read"]');
+  const readTextEl = card.querySelector('[data-role="click1ReadText"]');
   const targetRead = pair.clickZone1 ? pair.lastTargetRead : null;
   readEl.hidden = !pair.clickZone1;
   if (pair.clickZone1) {
-    readEl.textContent = targetRead ? targetRead.text : pair.targetUrl ? 'nothing readable there yet' : 'no target selected';
-    readEl.dataset.s = targetRead ? 'text' : 'none';
-    readEl.title = targetRead ? `target zone said "${targetRead.text}" at ${new Date(targetRead.at).toLocaleTimeString()}` : 'read straight off the target tab while powered on';
+    readTextEl.textContent = targetRead
+      ? targetRead.text || '(blank box)'
+      : pair.targetUrl
+        ? 'nothing readable there yet'
+        : 'no target selected';
+    readEl.dataset.s = targetRead ? (targetRead.text ? 'text' : 'blank') : 'none';
+    readEl.title = targetRead
+      ? `target zone said "${targetRead.text}" at ${new Date(targetRead.at).toLocaleTimeString()}`
+      : 'read straight off the target tab while powered on';
   }
   card.querySelector('[data-role="click2Info"]').textContent = pair.clickZone2
     ? fmtZone(pair.clickZone2)

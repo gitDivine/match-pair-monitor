@@ -493,21 +493,53 @@ main {
   color: var(--muted);
 }
 
-/* Live text mirrored from the target zone - what the click would land on now. */
+/* Live text mirrored from the target zone - what the click would land on now.
+   Deliberately the same shape and green as the number detector above it: it is
+   the same kind of readout, just words instead of digits. */
 .target-read {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin-top: 6px;
-  padding: 6px 9px;
+  padding: 8px 10px;
   border-radius: 8px;
   border: 1px dashed var(--line);
   background: #0b1220;
   color: var(--muted);
-  font-size: 13px;
   overflow-wrap: anywhere;
+}
+
+.target-read b {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.target-read span {
+  font-size: 10.5px;
+  color: var(--muted);
 }
 
 .target-read[data-s="text"] {
   border-style: solid;
-  color: var(--text);
+  border-color: #1f6b46;
+  background: rgba(34, 197, 94, 0.07);
+}
+
+.target-read[data-s="text"] b {
+  color: #6ee7a8;
+}
+
+.target-read[data-s="blank"] {
+  border-style: solid;
+  border-color: #6b4a12;
+  background: rgba(245, 158, 11, 0.07);
+}
+
+.target-read[data-s="blank"] b {
+  color: #fbd38d;
+  font-size: 13px;
   font-weight: 600;
 }
 

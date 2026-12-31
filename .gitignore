@@ -10,6 +10,7 @@ config.stress-backup.json
 *.out
 *.err
 *.result
+*.done
 st.log
 b1.json
 b2.json

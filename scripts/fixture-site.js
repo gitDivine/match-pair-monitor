@@ -56,11 +56,16 @@ function targetPage(theme) {
   button{padding:26px 30px;font:700 16px system-ui;border:2px solid #334155;border-radius:10px;background:#111827;color:#e6edf3;cursor:pointer}
   b{font-size:28px;display:block}
   #last{margin:18px 30px;font:600 15px ui-monospace}
+  .stage{position:relative;display:inline-flex}
+  .veil{position:absolute;inset:0;background:rgba(255,255,255,.02);pointer-events:none}
+  iframe{border:2px solid #334155;border-radius:10px;width:210px;height:88px}
 </style></head><body>
 <header>${theme.tag} target</header>
 <main>
   <button id="b1">BET 1<b id="c1">0</b></button>
   <button id="b2">BET 2<b id="c2">0</b></button>
+  <div class="stage"><button id="b3">BET 3<b id="c3">0</b></button><div class="veil" id="veil"></div></div>
+  <iframe id="fr" title="slip" srcdoc="<body style='margin:0'><button id='fb' style='width:100%;height:100%;font:700 16px system-ui'>ACCEPT ODDS</button></body>"></iframe>
 </main>
 <div id="last">last: none</div>
 <script>

@@ -142,6 +142,54 @@ Chrome with the anti-throttling switches and
 `--disable-features=AutomaticTabDiscarding,CalculateNativeWinOcclusion`; a Chrome
 you start yourself only gets those if you put them on its command line.
 
+Without the switches a hidden tab degrades in two stages: its timers clamp to
+about one tick per second at once, and after roughly five minutes hidden,
+intensive wake-up throttling hands a chained timer about one wake per *minute*.
+The page then holds a stale view and snaps to the present in one burst when you
+return - the clock jump. Detection itself survives either stage, because the
+watchdog evaluates from the browser process, but the page's own idea of time does
+not.
+
+The switches are only read at process start, so they are easy to lose without
+noticing: launching a shortcut while Chrome is already running just opens a tab in
+the existing process, and Chrome's own restart after an update relaunches without
+the shortcut arguments. The app therefore checks the attached browser's command
+line once after attaching and marks the link state with "throttling flags missing"
+(full text in its tooltip) when they are absent. Chrome only surrenders that
+command line over CDP when it carries `--enable-automation`, which is exactly the
+flag it is most useful without, so the check falls back to the OS process table
+(`SystemInfo.getProcessInfo` for the pid, then `Get-CimInstance Win32_Process` on
+Windows, `/proc/<pid>/cmdline` on Linux, `ps` elsewhere). To check by hand, hide a
+live odds tab for six minutes: if its clock is already current on return, the
+switches are live; if it jumps, they are not.
+
+For a Chrome you started yourself (attach mode) there are two weaker substitutes
+that need no command line: "Always keep these sites active" under
+`chrome://settings/performance` exempts sites from discarding, and `chrome://discards`
+has a per-tab **Pin** for the same thing on a single tab. Neither touches timer
+clamping. List a betting iframe's own origin as well - a cross-origin frame counts
+as a different site from the page that hosts it and is not covered by the host's
+entry. Both cost RAM: an exempt tab never gives its renderer back.
+
+The mirror under a card's target zone is deliberately not a screenshot-style
+single sample. It tries the centre of the box first, then a grid of points inside
+it, and at each point walks the stack returned by `document.elementsFromPoint`
+downwards past anything `pointer-events: none` (a tracking veil), a sticky header
+or a tooltip, until an element with text turns up. From there it climbs at most
+three ancestors and keeps the widest text that still fits in 40 characters, so a
+badge reading `0` yields to the button wording one level up instead of the other
+way round. A same-origin iframe is read out of its own document, because a frame's
+text is not part of its parent's. A box with nothing reachable in it comes back as
+an empty read, which the card shows as `(blank box)`; `readText` returns null only
+when the document carries no instrumentation at all, and the card then says it is
+not reading.
+
+That is also the reader the *watch* zone uses, so the same veil/overlay shapes are
+covered on the detection side. The reason is the topmost-element shortcut it
+replaced: a `pointer-events: none` overlay, a pinned header or a hover tooltip all
+sit above the number and made it read empty, intermittently, depending on where
+the pointer happened to be - which is what made the misses look random.
+
 The target-zone readout on a card is one extra read per pair every 500 ms against
 the target tab, and it stands down completely while a sequence runs, so a fire
 never queues behind it. Measured back to back on the same machine, hidden-tab
@@ -154,9 +202,10 @@ not have the extra evaluate at all.
 There is no built-in cap. Every pair is independent: its own windows, its own
 generation, its own log. Measured, not guessed (`npm run stress`, ten pairs in
 one Chrome, three rounds in which every pair was made to fire in the same
-instant): about 155-160 MB per pair - 407 MB with an empty browser, 2 GB at ten
-pairs - and 113/113 checks green, meaning every pair fired exactly once, on its
-own target, with no aborts, and the readout came back on every card.
+instant): about 160-165 MB per pair - 410 MB with an empty browser, 2 GB at ten
+pairs (two runs: 161 and 165 MB/pair) - and 113/113 checks green, meaning every
+pair fired exactly once, on its own target, with no aborts, and the readout came
+back on every card.
 
 So ten pairs is fine on 16 GB. RAM is not the wall the first estimate in this
 file claimed. What actually grows with the count:
@@ -166,7 +215,8 @@ file claimed. What actually grows with the count:
   half of 16 GB, twenty pairs is where it gets tight.
 - A burst on *all* pairs at once stretches latency. One pair is tens of
   milliseconds, but ten simultaneous detections queue: across 60 detections in
-  ten-pair bursts the median detect-to-click was 521 ms, p95 740 ms, worst 848 ms.
+  ten-pair bursts the median detect-to-click was 368-517 ms, p95 786-861 ms,
+  worst 837-1161 ms (two runs).
   The fixture contributes a 700 ms floor of its own here because its score only
   moves when the page re-polls, so real books with pushed updates should sit
   lower.
@@ -216,11 +266,12 @@ the pair stays armed and ready for the next real increase.
 | --- | --- |
 | `npm start` | run the monitor + dashboard on port 3000 |
 | `npm run attach-test` | check that CDP is reachable and list the open tabs |
-| `npm run e2e` | full live run against two throwaway fixture sites: picks with real mouse drags, readouts, cross-fire isolation, single-number zone, mid-sequence behaviour, reload re-baseline, dry run. Starts its own Chrome (9333) and its own server (3100), so a dashboard on 3000 is untouched |
+| `npm run e2e` | full live run against two throwaway fixture sites: picks with real mouse drags, readouts, cross-fire isolation, single-number zone, mid-sequence behaviour, reload re-baseline, dry run, and three reader shapes - a number under a `pointer-events: none` veil, a number inside a same-origin `srcdoc` frame, and a two-number zone where the away side moves. Starts its own Chrome (9333) and its own server (3100), so a dashboard on 3000 is untouched |
 | `npm run probe` | bot-wall / reachability probe of a real book: starts a real Chrome on 9222 and reports status, `navigator.webdriver`, iframes and Cloudflare/CAPTCHA markers |
 | `npm run selftest` | end-to-end proof of isolation, mid-sequence abort, reload re-baseline and dry run (uses its own profile/port) |
 | `npm run ui-smoke` | drives the dashboard headlessly: add, label, reload, power, arm guard, kill, delete, and saves `ui-card.png` so the card can be eyeballed. Wipes existing pairs (also via its emergency-stop check), needs the server running |
 | `npm run latency` | measures detection-to-click latency on a throwaway page in two throwaway Chromes (9334/9335): a front sample, then five samples with the watched window pushed behind another window. Prints `PASS`/`FAIL` against a 500 ms budget. Set `MPM_LAT_DEBUG=lat.click.log` for a per-attempt trace, `MPM_NO_PIN=1` to compare without pinning |
+| `npm run flags-note` | starts a throwaway Chrome *without* the anti-throttle switches, attaches the server to it, connects a dashboard socket and asserts the connect snapshot carries the "throttling flags missing" note; then repeats against a Chrome that has the switches and asserts the note stays away. Own ports (9344/3124) |
 | `npm run stress` | ten pairs on the fixture at once, own browser and port: half-board bursts, then whole-board bursts, repeated. Checks exact click counts per port, cross-port silence, no aborts, every sequence reaching `done`, and the readout returning, while sampling the Chrome's working set. `STRESS_PAIRS=12` to widen, `STRESS_ROUNDS=4` to lengthen, `STRESS_NO_RAM=1` to drop the sampler (it lifts latency by itself) |
 
 Both `e2e`, `latency`, `stress` and `ui-smoke` print `PASS`/`FAIL` per check and exit
@@ -244,5 +295,6 @@ non-zero on any failure.
   browser session that created it (its isolated world is stale). The monitor
   reloads a wedged tab once on its own; if that fails, close the tab and pick
   again.
-- **readout says `no number found in that box`** - the rectangle holds no digits:
-  widen it slightly so the numbers are fully inside, then `Re-check`.
+- **readout says `Nothing readable in the box`** - the rectangle holds no text the
+  reader can reach: widen it so the numbers are fully inside (a cross-origin frame
+  is read only when it is same-origin), then `Re-check`.

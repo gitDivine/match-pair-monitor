@@ -117,6 +117,34 @@ async function waitStatus(pairId, want, ms = 10000) {
   return last;
 }
 
+/** Wait until the pair's mirror reads exactly `want` - '' for a blank box. */
+async function waitTargetExactly(pairId, want, ms = 6000) {
+  const until = Date.now() + ms;
+  let last = null;
+  while (Date.now() < until) {
+    const state = await api('/api/state');
+    const pair = state.pairs.find((p) => p.id === pairId) || null;
+    last = pair && pair.lastTargetRead ? pair.lastTargetRead.text : null;
+    if (last === want) return last;
+    await sleep(200);
+  }
+  return last;
+}
+
+
+async function waitTarget(pairId, want, ms = 8000) {
+  const until = Date.now() + ms;
+  let last = null;
+  while (Date.now() < until) {
+    const state = await api('/api/state');
+    const pair = state.pairs.find((p) => p.id === pairId) || null;
+    last = (pair && pair.lastTargetRead && pair.lastTargetRead.text) || null;
+    if (last && want.test(last)) return last;
+    await sleep(200);
+  }
+  return last;
+}
+
 async function makePair(label, sourceUrl, targetUrl) {
   const { pair } = await api('/api/pairs', 'POST', { label });
   await api(`/api/pairs/${pair.id}/patch`, 'PATCH', { sourceUrl, targetUrl, delayMs: 250 });
@@ -246,6 +274,8 @@ async function openTab(browser, ctx) {
   let pairA = null;
   let pairB = null;
   let pairC = null;
+  let pairD = null;
+  let pairE = null;
   try {
     await fetch(`${FIXTURES.alpha}/auto?on=0`);
     await fetch(`${FIXTURES.bravo}/auto?on=0`);
@@ -274,6 +304,46 @@ async function openTab(browser, ctx) {
     await pickInto(tgtA, pairA.id, 'click1', '#b1');
     await pickInto(tgtB, pairB.id, 'click1', '#b1');
     await pickInto(tgtA, pairC.id, 'click1', '#b2');
+
+    // Mirror coverage. The read-only target mirror used to sample one topmost
+    // element per point and give up, so anything overlaying the box (a sticky
+    // bar, a veil) or any button inside a frame read as blank. Both shapes are
+    // reproduced here so the fallbacks stay honest.
+    pairD = await makePair('alpha veiled target', URLS.a, URLS.at);
+    pairE = await makePair('alpha framed target', URLS.a, URLS.at);
+    await pin(pairD.id, 'source', URLS.a);
+    await pin(pairD.id, 'target', URLS.at);
+    await pin(pairE.id, 'source', URLS.a);
+    await pin(pairE.id, 'target', URLS.at);
+    await pickInto(pageA, pairD.id, 'watch', '.score');
+    await pickInto(pageA, pairE.id, 'watch', '.score');
+    await pickInto(tgtA, pairD.id, 'click1', '#b3');
+    await pickInto(tgtA, pairE.id, 'click1', '#fr');
+    await api(`/api/pairs/${pairD.id}/patch`, 'PATCH', { power: 'ON' });
+    await api(`/api/pairs/${pairE.id}/patch`, 'PATCH', { power: 'ON' });
+    // The mirror only runs while a pair is powered, so A goes on a moment early -
+    // still unarmed, so nothing can fire yet.
+    await api(`/api/pairs/${pairA.id}/patch`, 'PATCH', { power: 'ON' });
+
+    const readA = await waitTarget(pairA.id, /BET 1/);
+    check('target mirror reads the button text', /BET 1/.test(readA || ''), String(readA));
+    const readD = await waitTarget(pairD.id, /BET 3/);
+    check('mirror reads through a pointer-events overlay', /BET 3/.test(readD || ''), String(readD));
+    const readE = await waitTarget(pairE.id, /ACCEPT ODDS/);
+    check('mirror reads a word inside a same-origin frame', /ACCEPT ODDS/.test(readE || ''), String(readE));
+
+    // A box with nothing behind it must come back as a blank read, not as stale
+    // text from earlier. Emptying the whole body empties every ancestor in the
+    // climb; a reload afterwards is what brings the click listeners back, since
+    // the fixture binds them once at load.
+    await tgtA.evaluate(() => {
+      document.body.innerHTML = '';
+    });
+    const blanked = await waitTargetExactly(pairD.id, '');
+    check('an empty box mirrors as a blank read', blanked === '', JSON.stringify(blanked));
+    await tgtA.reload({ waitUntil: 'domcontentloaded' });
+    const restored = await waitTarget(pairD.id, /BET 3/, 12000);
+    check('and the mirror comes back when text returns', /BET 3/.test(restored || ''), String(restored));
 
     const recheck = await api(`/api/pairs/${pairA.id}/probe`, 'POST');
     check('Re-check re-reads the same numbers', recheck.detected?.count === 2, recheck.detected?.text);
@@ -338,13 +408,19 @@ async function openTab(browser, ctx) {
 
     await api(`/api/pairs/${pairA.id}/patch`, 'PATCH', { armed: true, power: 'ON' });
     await sleep(900);
+    const beforeAway = await clicks(FIXTURES.alpha);
     await bump(FIXTURES.alpha, 'away');
-    await waitStatus(pairA.id, 'IDLE');
-    check('away side of a two-number zone fires too', (await clicks(FIXTURES.alpha))['1'] - beforeA['1'] === 2, `clicks ${beforeA['1']}->${(await clicks(FIXTURES.alpha))['1']}`);
+    const firedAway = await waitStatus(pairA.id, 'IDLE');
+    const afterAway = await clicks(FIXTURES.alpha);
+    check(
+      'away side of a two-number zone fires too',
+      afterAway['1'] === beforeAway['1'] + 1 && firedAway?.armed === false,
+      `clicks ${beforeAway['1']}->${afterAway['1']} armed=${firedAway?.armed}`
+    );
   } catch (err) {
     check('unexpected error', false, err.message);
   } finally {
-    for (const pair of [pairA, pairB, pairC]) {
+    for (const pair of [pairA, pairB, pairC, pairD, pairE]) {
       if (!pair) continue;
       await api(`/api/pairs/${pair.id}/patch`, 'PATCH', { power: 'OFF', armed: false }).catch(() => {});
     }
@@ -362,9 +438,9 @@ async function openTab(browser, ctx) {
 
   const failed = results.filter((r) => !r.ok);
   console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
-  if (failed.length) {
-    for (const f of failed) console.log(` - ${f.name} ${f.detail}`);
-    process.exitCode = 1;
-  }
+  for (const f of failed) console.log(` - ${f.name} ${f.detail}`);
+  // The websocket and its timers keep node alive after the browser and fixture
+  // servers are gone, which used to leave every run resident and starve the ports.
+  setTimeout(() => process.exit(failed.length ? 1 : 0), 250);
 })();
 

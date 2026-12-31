@@ -78,12 +78,17 @@ function expect(label, actual, wanted) {
     ]);
   await push({ lastTargetRead: { at: new Date().toISOString(), text: 'PLACE BET' } });
   const readEl = page.locator('.card [data-role="click1Read"]').first();
-  expect('target readout shows the site words', await readEl.innerText(), 'PLACE BET');
+  const readWords = page.locator('.card [data-role="click1ReadText"]').first();
+  expect('target readout shows the site words', await readWords.innerText(), 'PLACE BET');
   expect('target readout is visible', await readEl.isVisible(), true);
   await push({ lastTargetRead: { at: new Date().toISOString(), text: 'ACCEPT ODDS' } });
-  expect('target readout follows the site', await readEl.innerText(), 'ACCEPT ODDS');
+  expect('target readout follows the site', await readWords.innerText(), 'ACCEPT ODDS');
+  await push({ lastTargetRead: { at: new Date().toISOString(), text: '' } });
+  expect('a box with no words reads as blank', await readWords.innerText(), '(blank box)');
+  expect('  and is marked blank', await readEl.getAttribute('data-s'), 'blank');
   await push({ lastTargetRead: null });
-  expect('empty target box says so', await readEl.innerText(), 'nothing readable there yet');
+  expect('empty target box says so', await readWords.innerText(), 'nothing readable there yet');
+  expect('  and is marked unread', await readEl.getAttribute('data-s'), 'none');
   await page.locator('.card').first().screenshot({ path: 'ui-card.png' });
 
 

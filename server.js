@@ -38,7 +38,13 @@ function send(type, payload) {
 }
 
 function browserInfo() {
-  return { mode: bridge.mode, state: bridge.state, lastError: bridge.lastError, cdpUrl: CDP_URL };
+  return {
+    mode: bridge.mode,
+    state: bridge.state,
+    lastError: bridge.lastError,
+    throttleNote: bridge.throttleNote,
+    cdpUrl: CDP_URL
+  };
 }
 
 wss.on('connection', (socket) => {
@@ -54,6 +60,7 @@ store.onChange((pair, kind) => {
 });
 
 bridge.on('state', () => send('browser', browserInfo()));
+bridge.on('warn', () => send('browser', browserInfo()));
 bridge.on('nav', (tabId) => {
   watcher.onNav(tabId);
   send('tabs', { reason: 'nav', tabId });

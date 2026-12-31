@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "match-pair-monitor",
   "version": "1.0.0",
   "private": true,
@@ -9,6 +9,7 @@
     "attach-test": "node scripts/attach-test.js",
     "selftest": "node scripts/selftest.js",
     "e2e": "node scripts/e2e-live.js",
+    "flags-note": "node scripts/flags-note.js",
     "probe": "node scripts/probe-site.js",
     "ui-smoke": "node scripts/ui-smoke.js",
     "latency": "node scripts/latency.js",
@@ -19,3 +20,4 @@
     "ws": "^8.23.4"
   }
 }
+

@@ -80,7 +80,10 @@
               <button class="btn" data-action="pick-click1">Pick Click Zone 1</button>
               <button class="btn ghost" data-action="clear-click1" title="clear">✕</button>
             </div>
-            <div class="target-read" data-role="click1Read" hidden>—</div>
+            <div class="target-read" data-role="click1Read" data-s="none" hidden>
+              <b data-role="click1ReadText">—</b>
+              <span>read-only mirror of the zone, never used for detection</span>
+            </div>
             <img data-role="click1Preview" class="preview" alt="" hidden />
           </div>
           <div class="zone">

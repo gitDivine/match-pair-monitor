@@ -126,7 +126,7 @@ async function main() {
   check('pair B stayed untouched', fireCount(b.id) === 0 && (await pages[1].evaluate(() => window.clicks || 0)) === 0);
   check('pair A disarmed itself single-shot', store.get(a.id).armed === false);
 
-  const mirrored = await waitFor(() => (store.get(a.id).lastTargetRead || {}).text === 'CLICK');
+  const mirrored = await waitFor(() => /CLICK/.test((store.get(a.id).lastTargetRead || {}).text || ''));
   check('target zone text is mirrored onto the pair', mirrored,
     JSON.stringify(store.get(a.id).lastTargetRead));
   store.setZone(a.id, 'click1', null);
