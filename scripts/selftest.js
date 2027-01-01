@@ -203,25 +203,31 @@ async function main() {
     '.box{position:absolute;width:130px;height:70px;display:flex;align-items:center;justify-content:center}',
     '#h{left:40px;top:40px}#a{left:220px;top:40px}',
     '.ovm-Fixture-row{position:absolute;left:20px;right:20px;height:60px;font-size:18px;display:flex;align-items:center;color:#dbeafe}',
+    '.ovm-Market{position:absolute;left:20px;right:20px;top:560px;height:50px;font-size:16px;display:flex;align-items:center;color:#fde68a}',
     '</style>',
-    '<div class="box" id="h"></div><div class="box" id="a"></div><div id="list"></div>',
+    '<div class="box" id="h"></div><div class="box" id="a"></div><div id="list"></div><div id="board"></div>',
     '<script>',
     'window.act=[];window.downs=[];',
     'const ROWS=[{ev:"EV3",t:"Arsenal v Chelsea (decoy)"},{ev:"EV9",t:"Leeds v Hull (ours)"}];',
     'const $=(id)=>document.getElementById(id);',
+    'const MARKETS=[1,2,3].map(()=>`<div class="ovm-Market">1.50 Over 2.5</div>`).join("");',
+    'let booted=false;',
     'function render(){',
     '  const h=location.hash;',
-    '  if(h==="#/IP/B1"){$("h").textContent="";$("a").textContent="";',
+    '  if(h==="#/IP/B1"){$("h").textContent="";$("a").textContent="";$("board").innerHTML="";',
     '    $("list").innerHTML=ROWS.map((r,i)=>`<div class="ovm-Fixture-row" data-ev="${r.ev}" style="top:${360+i*80}px">${r.t}</div>`).join("");',
     '    [...document.querySelectorAll("[data-ev]")].forEach((el)=>{el.addEventListener("mousedown",()=>{window.downs.push(Date.now());});el.addEventListener("click",(e)=>{',
     '      if(e.detail===1){window.act.push(1);window.lastDown=Date.now();return;}',
     '      if(e.detail===2){window.act.push(2);',
-    '        location.hash="#/IP/"+el.dataset.ev;$("h").textContent=el.dataset.ev==="EV9"?"9":"3";$("a").textContent="0";}',
+    '        location.hash="#/IP/"+el.dataset.ev;$("h").textContent=el.dataset.ev==="EV9"?"9":"3";$("a").textContent="0";$("board").innerHTML=MARKETS;}',
     '    });});return;}',
-    '  if(h.indexOf("#/IP/EV")===0){$("list").innerHTML="";}',
+    // A match document that is *loaded* (not clicked through) is the dead shell: the
+    // header score is still rendered, every market is gone. Exactly like the book.
+    '  if(h.indexOf("#/IP/EV")===0){$("list").innerHTML="";$("h").textContent=h.indexOf("EV9")>0?"9":"3";$("a").textContent="0";',
+    '    $("board").innerHTML=booted?MARKETS:"";}',
     '}',
     'window.addEventListener("hashchange",render);',
-    'document.addEventListener("DOMContentLoaded",()=>{$("h").textContent="";$("a").textContent="";render();});',
+    'document.addEventListener("DOMContentLoaded",()=>{$("h").textContent="";$("a").textContent="";render();booted=true;});',
     '</script>'
   ].join('\n');
   const book = http.createServer((req, res) => {
@@ -264,6 +270,12 @@ async function main() {
   check('G reaches a baseline on the clicked-through board', await waitFor(() => Boolean(store.get(gPair.id).lastDetected)));
 
   await gPage.reload({ waitUntil: 'domcontentloaded' });
+  // The shell a dead reload leaves behind is not blank: the header score survives it,
+  // so a digits-only liveness test would call this alive and never recover.
+  const shellUp = await waitFor(async () => (await gPage.evaluate(() => document.body.innerText)).trim().length > 0, 5000, 100);
+  const shellText = (await gPage.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').trim();
+  check('the dead shell still shows the score', shellUp && /\d/.test(shellText), JSON.stringify(shellText));
+  check('but no market markup survives it', (await gPage.evaluate(() => document.querySelectorAll('[class*=Market]').length)) === 0);
   const reG = await waitFor(() => kinds(gPair.id).includes('recover'), 14000, 100);
   const ownG = await waitFor(() => gPage.url().includes('/IP/EV9'), 24000, 200);
   const raw = await gPage.evaluate(() => ({ act: window.act, presses: window.downs }));
@@ -279,6 +291,7 @@ async function main() {
   let domG = '';
   const boardBack = await waitFor(() => { gPage.evaluate(() => document.body.innerText).then((t) => { domG = t; }); return /\d/.test(domG); }, 14000, 250);
   check('the re-entered board reads digits again', boardBack, JSON.stringify(domG.slice(0, 8)));
+  check('the re-entered document has its markets back', (await gPage.evaluate(() => document.querySelectorAll('[class*=Market]').length)) > 0);
   check('the pair re-baselined on its own board', await waitFor(() => Number(store.get(gPair.id).lastDetected?.home) === 9, 8000, 200), String(store.get(gPair.id).lastDetected?.home));
   check('the pair is watching again', await waitFor(() => store.get(gPair.id).status === 'ARMED', 8000, 200), store.get(gPair.id).status);
   check('a successful route leaves no error', !kinds(gPair.id).includes('error'));
