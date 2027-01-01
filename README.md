@@ -310,6 +310,40 @@ Pinning is not the cost - the same page with `MPM_NO_PIN=1` measured the same
 it in the meantime: `revive` waits for the navigation to settle first, but a pick
 during a reload is a pick against a half-built document.
 
+### When the board never comes back
+
+Cost was one cause; the worse one is that a reloaded in-play match page can dead-
+end on its own and stay dead. Measured here, on a rendered match with nothing
+attached: reload it and the document comes back as header and footer only - no
+markets, no score, about 1.9 kB of text where the live page has 11 kB - while the
+site's own socket keeps receiving frames. It does not recover by waiting, and a
+second reload lands on the same shell. `/api/state` shows the pair `RECONNECTING`
+forever, because there is simply nothing in the zone to compare.
+
+What does work is arriving at the match the way a user does: open the in-play
+list, let it render, and click the fixture. So the watcher now recovers that way
+instead of sitting on a blank board:
+
+1. A reload is re-attached only after `domcontentloaded`, so no evaluate lands in
+   a half-parsed document (that early write is what could hold the boot back).
+2. After the re-attach, a watch zone that held digits before and now reads empty
+   twice in a row is treated as a dead board - not as a scoreless one.
+3. It then re-enters the match: list, open a row, and only accept the row whose URL
+   carries the pair's own fixture id - another match renders digits of its own, so
+   "somewhere on the match route" is not good enough. Rows get a real double
+   click: two presses, `CLICK_GAP` (140 ms) apart, so it is one press pair inside
+   the double-click threshold and not two singles, and not the back-to-back pair
+   `mouse.dblclick()` fires. After the re-inject and the reads, two attempts, then a
+   plain reload as a last resort, then an `error` in the pair log - never an endless
+   loop.
+4. A recovery re-baselines silently. The score can move while the board is dead and
+   an intermediate row shows another match's numbers, so the baseline is dropped
+   before every press: the board that comes back is what the next increase is
+   measured against, not an `error`-free guess that fires a bet on arrival.
+5. `revive` got the same treatment on the pick side: an 8 s answer window and two
+   tries, so a merely busy match page is no longer mistaken for a wedged tab and
+   reloaded under the picker.
+
 ## Scripts
 
 | script | purpose |

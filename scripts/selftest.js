@@ -11,6 +11,7 @@
 process.env.PORT = process.env.PORT || '3999';
 
 const fs = require('fs');
+const http = require('http');
 const path = require('path');
 
 // Isolated profile + deliberately dead CDP port so the test never touches the
@@ -64,8 +65,12 @@ async function main() {
   await bridge.connect();
 
   const pages = [];
+  // One fresh tab per fixture: ensurePage() is allowed to reuse a single tab, and
+  // a scenario that navigates its page would otherwise take the next pair's tab.
   const newPage = async (html) => {
-    const { page, tabId } = await bridge.ensurePage({ url: `data:text/html;charset=utf-8,${encodeURIComponent(html)}` });
+    const page = await bridge.ctx.newPage();
+    const tabId = bridge.tabIdOf(page);
+    await page.goto(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`, { waitUntil: 'domcontentloaded' });
     pages.push(page);
     return { page, tabId };
   };
@@ -169,16 +174,126 @@ async function main() {
   await sleep(1200);
   check('no false fire across the reload', fireCount(d.id) === 0);
   check('no click happened across the reload', (await pages[3].evaluate(() => window.clicks || 0)) === 0);
+  check('a healthy reload needs no recovery', !kinds(d.id).includes('recover'));
+
+  /* ---- scenario C2: a reload that comes back as an empty shell ---- */
+  // Matches the live book: the document loads, the zone never fills, and sitting
+  // there means a frozen score. The watcher must treat it as a dead board.
+  console.log('\n[C2] board never comes back');
+  const f = await setup('F', 9, 0);
+  const fPage = bridge.getPage(store.get(f.id).watchZone.tabId);
+  check('F reaches a baseline', await waitFor(() => Boolean(store.get(f.id).lastDetected)));
+  const shell = `data:text/html;charset=utf-8,${encodeURIComponent(TEMPLATE('', ''))}`;
+  await fPage.goto(shell);
+  const recovered = await waitFor(() => kinds(f.id).includes('recover'), 12000, 100);
+  check('an empty board after a nav is treated as dead', recovered, kinds(f.id).slice(-3).join(','));
+  check('no cross-purpose fire while the board is empty', fireCount(f.id) === 0);
+  const bounded = await waitFor(() => kinds(f.id).includes('error'), 20000, 200);
+  check('recovery is bounded and admits defeat in the log', bounded, kinds(f.id).slice(-3).join(','));
+
+  /* ---- scenario C3: the recovery route itself (list -> row -> own fixture) ---- */
+  // The data: shell in C2 can only fall back to a reload. This one is a real URL:
+  // the match route stays empty on a document load and only fills once a list row
+  // is double clicked, exactly like the book. The first row is a decoy whose board
+  // still reads like digits, so landing on "some /IP/EV" must not count.
+  console.log('\n[C3] re-entering through the list');
+  const bookHtml = () => [
+    '<meta charset="utf-8"><style>',
+    'body{margin:0;font:700 42px ui-monospace,Consolas,monospace;color:#fff;background:#0b1220}',
+    '.box{position:absolute;width:130px;height:70px;display:flex;align-items:center;justify-content:center}',
+    '#h{left:40px;top:40px}#a{left:220px;top:40px}',
+    '.ovm-Fixture-row{position:absolute;left:20px;right:20px;height:60px;font-size:18px;display:flex;align-items:center;color:#dbeafe}',
+    '</style>',
+    '<div class="box" id="h"></div><div class="box" id="a"></div><div id="list"></div>',
+    '<script>',
+    'window.act=[];window.downs=[];',
+    'const ROWS=[{ev:"EV3",t:"Arsenal v Chelsea (decoy)"},{ev:"EV9",t:"Leeds v Hull (ours)"}];',
+    'const $=(id)=>document.getElementById(id);',
+    'function render(){',
+    '  const h=location.hash;',
+    '  if(h==="#/IP/B1"){$("h").textContent="";$("a").textContent="";',
+    '    $("list").innerHTML=ROWS.map((r,i)=>`<div class="ovm-Fixture-row" data-ev="${r.ev}" style="top:${360+i*80}px">${r.t}</div>`).join("");',
+    '    [...document.querySelectorAll("[data-ev]")].forEach((el)=>{el.addEventListener("mousedown",()=>{window.downs.push(Date.now());});el.addEventListener("click",(e)=>{',
+    '      if(e.detail===1){window.act.push(1);window.lastDown=Date.now();return;}',
+    '      if(e.detail===2){window.act.push(2);',
+    '        location.hash="#/IP/"+el.dataset.ev;$("h").textContent=el.dataset.ev==="EV9"?"9":"3";$("a").textContent="0";}',
+    '    });});return;}',
+    '  if(h.indexOf("#/IP/EV")===0){$("list").innerHTML="";}',
+    '}',
+    'window.addEventListener("hashchange",render);',
+    'document.addEventListener("DOMContentLoaded",()=>{$("h").textContent="";$("a").textContent="";render();});',
+    '</script>'
+  ].join('\n');
+  const book = http.createServer((req, res) => {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(bookHtml());
+  });
+  await new Promise((r) => book.listen(3998, '127.0.0.1', r));
+  const bookUrl = 'http://127.0.0.1:3998/';
+  const gPage = await bridge.ctx.newPage();
+  const gTab = bridge.tabIdOf(gPage);
+  pages.push(gPage);
+  // open the board the human way, so the pair starts armed on a live board
+  await gPage.goto(`${bookUrl}#/IP/B1`, { waitUntil: 'domcontentloaded' });
+  await sleep(400);
+  let ownBox = await gPage.locator('.ovm-Fixture-row').nth(1).boundingBox();
+  await gPage.mouse.move(ownBox.x + 60, ownBox.y + 30);
+  await gPage.mouse.down();
+  await gPage.mouse.up();
+  await sleep(140);
+  await gPage.mouse.down({ clickCount: 2 });
+  await gPage.mouse.up({ clickCount: 2 });
+  await sleep(600);
+  const g = store.create('G');
+  Object.assign(g, {
+    sourceUrl: gPage.url(),
+    targetUrl: gPage.url(),
+    sourceTabId: gTab,
+    targetTabId: gTab,
+    mode: 'home',
+    dryRun: true,
+    delayMs: 120
+  });
+  store.save();
+  store.setZone(g.id, 'watch', { ...WATCH_ZONE, tabId: gTab });
+  store.setZone(g.id, 'click1', { ...CLICK_ZONE, tabId: gTab });
+  store.setZone(g.id, 'click2', { ...CLICK_ZONE, tabId: gTab });
+  store.patch(g.id, { power: 'ON', armed: true });
+  const gPair = store.get(g.id);
+  await watcher.start(gPair);
+  check('G reaches a baseline on the clicked-through board', await waitFor(() => Boolean(store.get(gPair.id).lastDetected)));
+
+  await gPage.reload({ waitUntil: 'domcontentloaded' });
+  const reG = await waitFor(() => kinds(gPair.id).includes('recover'), 14000, 100);
+  const ownG = await waitFor(() => gPage.url().includes('/IP/EV9'), 24000, 200);
+  const raw = await gPage.evaluate(() => ({ act: window.act, presses: window.downs }));
+  const gesture = { act: raw.act, gaps: raw.presses.slice(1).map((t, i) => t - raw.presses[i]).filter((ms) => ms < 1000) };
+  check('a dead http board triggers the list route', reG, kinds(gPair.id).slice(-2).join(','));
+  check('the row press arrived as a double click', gesture.act.includes(2), gesture.act.join(''));
+  check(
+    'the presses are CLICK_GAP apart',
+    gesture.gaps.length > 0 && gesture.gaps.every((ms) => ms >= 100 && ms <= 400),
+    gesture.gaps.join(',')
+  );
+  check('the route landed on the pair\'s own fixture, not the decoy', ownG, gPage.url().slice(-12));
+  let domG = '';
+  const boardBack = await waitFor(() => { gPage.evaluate(() => document.body.innerText).then((t) => { domG = t; }); return /\d/.test(domG); }, 14000, 250);
+  check('the re-entered board reads digits again', boardBack, JSON.stringify(domG.slice(0, 8)));
+  check('the pair re-baselined on its own board', await waitFor(() => Number(store.get(gPair.id).lastDetected?.home) === 9, 8000, 200), String(store.get(gPair.id).lastDetected?.home));
+  check('the pair is watching again', await waitFor(() => store.get(gPair.id).status === 'ARMED', 8000, 200), store.get(gPair.id).status);
+  check('a successful route leaves no error', !kinds(gPair.id).includes('error'));
+  book.close();
 
   /* ---- scenario D: dry-run never really clicks ---- */
   console.log('\n[D] dry-run lock');
   const e = await setup('E', 7, 0, { dryRun: true });
+  const ePage = bridge.getPage(store.get(e.id).watchZone.tabId);
   check('E reaches a baseline', await waitFor(() => Boolean(store.get(e.id).lastDetected)));
-  await pages[4].evaluate(() => { document.getElementById('h').textContent = '8'; });
+  await ePage.evaluate(() => { document.getElementById('h').textContent = '8'; });
   const firedE = await waitFor(() => fireCount(e.id) > 0, 6000);
   check('dry-run pair E detected the increase', firedE);
   await sleep(400);
-  check('dry-run produced no real click', (await pages[4].evaluate(() => window.clicks || 0)) === 0);
+  check('dry-run produced no real click', (await ePage.evaluate(() => window.clicks || 0)) === 0);
   check('dry-run logged its plan', kinds(e.id).includes('dry'));
 
 
@@ -217,4 +332,3 @@ main()
     if (fs.existsSync(BACKUP)) fs.copyFileSync(BACKUP, CONFIG);
     process.exit(1);
   });
-

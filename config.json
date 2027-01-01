@@ -1,5 +1,2568 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T13:07:04.684Z",
-  "pairs": []
+  "updatedAt": "2027-01-01T09:23:08.910Z",
+  "pairs": [
+    {
+      "id": "aa274f97-f5d9-4790-8347-beacaa8baffd",
+      "label": "Pair 1",
+      "generation": 11,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "both",
+      "note": "",
+      "delayMs": 250,
+      "sourceUrl": "http://127.0.0.1:4101/?run=mycrqk9s",
+      "targetUrl": "http://127.0.0.1:4101/target?run=mycrqk9s",
+      "sourceTabId": "085e52f82f8ae4cc",
+      "targetTabId": "32a14ff4aa2a9156",
+      "watchZone": {
+        "tabId": "085e52f82f8ae4cc",
+        "x": 25,
+        "y": 92,
+        "width": 674,
+        "height": 54,
+        "centerX": 362,
+        "centerY": 119,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:35.748Z"
+      },
+      "clickZone1": {
+        "tabId": "32a14ff4aa2a9156",
+        "x": 33,
+        "y": 76,
+        "width": 100,
+        "height": 109,
+        "centerX": 83,
+        "centerY": 131,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:37.481Z"
+      },
+      "clickZone2": null,
+      "lastDetected": {
+        "at": "2027-01-01T09:06:54.036Z",
+        "home": 5,
+        "away": 4
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:06:54.036Z",
+        "home": 5,
+        "away": 3
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:06:54.036Z",
+        "count": 2,
+        "values": [
+          5,
+          4
+        ],
+        "text": "numbers detected (5, 4)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:06:54.340Z",
+        "generation": 10,
+        "kind": "done",
+        "message": "sequence complete in 304ms (single click, no Click Zone 2)",
+        "detectedAt": "2027-01-01T09:06:54.036Z",
+        "totalMs": 304
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:06:34.748Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned source tab to http://127.0.0.1:4101/?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:35.001Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned target tab to http://127.0.0.1:4101/target?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:40.546Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (both) in tab 085e52f82f8ae4cc"
+        },
+        {
+          "at": "2027-01-01T09:06:42.919Z",
+          "generation": 7,
+          "kind": "arm",
+          "message": "armed single-shot (both)"
+        },
+        {
+          "at": "2027-01-01T09:06:43.064Z",
+          "generation": 7,
+          "kind": "watch",
+          "message": "watching (both) in tab 085e52f82f8ae4cc"
+        },
+        {
+          "at": "2027-01-01T09:06:44.892Z",
+          "generation": 7,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 250ms)",
+          "detectedAt": "2027-01-01T09:06:44.891Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:06:44.938Z",
+          "generation": 7,
+          "kind": "click1",
+          "message": "click 1 at (83,131) -> <b> 0",
+          "detectedAt": "2027-01-01T09:06:44.891Z",
+          "click1At": "2027-01-01T09:06:44.938Z",
+          "totalMs": 46
+        },
+        {
+          "at": "2027-01-01T09:06:45.201Z",
+          "generation": 7,
+          "kind": "done",
+          "message": "sequence complete in 308ms (single click, no Click Zone 2)",
+          "detectedAt": "2027-01-01T09:06:44.891Z",
+          "totalMs": 308
+        },
+        {
+          "at": "2027-01-01T09:06:47.439Z",
+          "generation": 8,
+          "kind": "arm",
+          "message": "armed single-shot (both)"
+        },
+        {
+          "at": "2027-01-01T09:06:47.580Z",
+          "generation": 8,
+          "kind": "watch",
+          "message": "watching (both) in tab 085e52f82f8ae4cc"
+        },
+        {
+          "at": "2027-01-01T09:06:49.393Z",
+          "generation": 9,
+          "kind": "watch",
+          "message": "watching (both) in tab 085e52f82f8ae4cc"
+        },
+        {
+          "at": "2027-01-01T09:06:52.572Z",
+          "generation": 10,
+          "kind": "arm",
+          "message": "armed single-shot (both)"
+        },
+        {
+          "at": "2027-01-01T09:06:52.710Z",
+          "generation": 10,
+          "kind": "watch",
+          "message": "watching (both) in tab 085e52f82f8ae4cc"
+        },
+        {
+          "at": "2027-01-01T09:06:54.036Z",
+          "generation": 10,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 250ms)",
+          "detectedAt": "2027-01-01T09:06:54.036Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:06:54.085Z",
+          "generation": 10,
+          "kind": "click1",
+          "message": "click 1 at (83,131) -> <b> 1",
+          "detectedAt": "2027-01-01T09:06:54.036Z",
+          "click1At": "2027-01-01T09:06:54.085Z",
+          "totalMs": 49
+        },
+        {
+          "at": "2027-01-01T09:06:54.340Z",
+          "generation": 10,
+          "kind": "done",
+          "message": "sequence complete in 304ms (single click, no Click Zone 2)",
+          "detectedAt": "2027-01-01T09:06:54.036Z",
+          "totalMs": 304
+        }
+      ],
+      "createdAt": "2027-01-01T09:06:34.307Z",
+      "updatedAt": "2027-01-01T09:06:54.374Z",
+      "status": "IDLE",
+      "watchPreview": null,
+      "click1Preview": null
+    },
+    {
+      "id": "891d761f-5d8f-4d54-86b7-6705755b3b72",
+      "label": "Pair 2",
+      "generation": 9,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "both",
+      "note": "",
+      "delayMs": 250,
+      "sourceUrl": "http://127.0.0.1:4102/?run=mycrqk9s",
+      "targetUrl": "http://127.0.0.1:4102/target?run=mycrqk9s",
+      "sourceTabId": "7216e4572428fd2b",
+      "targetTabId": "4a47da5a707e5704",
+      "watchZone": {
+        "tabId": "7216e4572428fd2b",
+        "x": 25,
+        "y": 92,
+        "width": 674,
+        "height": 54,
+        "centerX": 362,
+        "centerY": 119,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:36.413Z"
+      },
+      "clickZone1": {
+        "tabId": "4a47da5a707e5704",
+        "x": 33,
+        "y": 76,
+        "width": 100,
+        "height": 109,
+        "centerX": 83,
+        "centerY": 131,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:38.077Z"
+      },
+      "clickZone2": null,
+      "lastDetected": {
+        "at": "2027-01-01T09:06:52.184Z",
+        "home": 5,
+        "away": 4
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:06:52.184Z",
+        "home": 5,
+        "away": 3
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:06:52.184Z",
+        "count": 2,
+        "values": [
+          5,
+          4
+        ],
+        "text": "numbers detected (5, 4)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:06:52.465Z",
+        "generation": 8,
+        "kind": "done",
+        "message": "sequence complete in 280ms (single click, no Click Zone 2)",
+        "detectedAt": "2027-01-01T09:06:52.184Z",
+        "totalMs": 280
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:06:35.047Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned source tab to http://127.0.0.1:4102/?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:35.096Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned target tab to http://127.0.0.1:4102/target?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:42.935Z",
+          "generation": 7,
+          "kind": "arm",
+          "message": "armed single-shot (both)"
+        },
+        {
+          "at": "2027-01-01T09:06:43.079Z",
+          "generation": 7,
+          "kind": "watch",
+          "message": "watching (both) in tab 7216e4572428fd2b"
+        },
+        {
+          "at": "2027-01-01T09:06:45.987Z",
+          "generation": 7,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 250ms)",
+          "detectedAt": "2027-01-01T09:06:45.987Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:06:46.026Z",
+          "generation": 7,
+          "kind": "click1",
+          "message": "click 1 at (83,131) -> <b> 0",
+          "detectedAt": "2027-01-01T09:06:45.987Z",
+          "click1At": "2027-01-01T09:06:46.026Z",
+          "totalMs": 39
+        },
+        {
+          "at": "2027-01-01T09:06:46.277Z",
+          "generation": 7,
+          "kind": "done",
+          "message": "sequence complete in 290ms (single click, no Click Zone 2)",
+          "detectedAt": "2027-01-01T09:06:45.987Z",
+          "totalMs": 290
+        },
+        {
+          "at": "2027-01-01T09:06:49.284Z",
+          "generation": 8,
+          "kind": "arm",
+          "message": "armed single-shot (both)"
+        },
+        {
+          "at": "2027-01-01T09:06:49.329Z",
+          "generation": 7,
+          "kind": "reconnect",
+          "message": "page reloaded - re-attaching watcher"
+        },
+        {
+          "at": "2027-01-01T09:06:49.379Z",
+          "generation": 7,
+          "kind": "reconnect",
+          "message": "digits back in watch zone - re-baselined"
+        },
+        {
+          "at": "2027-01-01T09:06:49.435Z",
+          "generation": 8,
+          "kind": "watch",
+          "message": "watching (both) in tab 7216e4572428fd2b"
+        },
+        {
+          "at": "2027-01-01T09:06:52.184Z",
+          "generation": 8,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 250ms)",
+          "detectedAt": "2027-01-01T09:06:52.184Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:06:52.208Z",
+          "generation": 8,
+          "kind": "click1",
+          "message": "click 1 at (83,131) -> <b> 1",
+          "detectedAt": "2027-01-01T09:06:52.184Z",
+          "click1At": "2027-01-01T09:06:52.208Z",
+          "totalMs": 23
+        },
+        {
+          "at": "2027-01-01T09:06:52.465Z",
+          "generation": 8,
+          "kind": "done",
+          "message": "sequence complete in 280ms (single click, no Click Zone 2)",
+          "detectedAt": "2027-01-01T09:06:52.184Z",
+          "totalMs": 280
+        }
+      ],
+      "createdAt": "2027-01-01T09:06:34.328Z",
+      "updatedAt": "2027-01-01T09:06:54.379Z",
+      "status": "IDLE",
+      "watchPreview": null,
+      "click1Preview": null
+    },
+    {
+      "id": "84c4182d-1e38-4c7f-8090-914b1327fb0d",
+      "label": "Pair 3",
+      "generation": 8,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "both",
+      "note": "",
+      "delayMs": 250,
+      "sourceUrl": "http://127.0.0.1:4101/?run=mycrqk9s",
+      "targetUrl": "http://127.0.0.1:4101/target?run=mycrqk9s",
+      "sourceTabId": "085e52f82f8ae4cc",
+      "targetTabId": "32a14ff4aa2a9156",
+      "watchZone": {
+        "tabId": "085e52f82f8ae4cc",
+        "x": 25,
+        "y": 218,
+        "width": 674,
+        "height": 24,
+        "centerX": 362,
+        "centerY": 230,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:36.861Z"
+      },
+      "clickZone1": {
+        "tabId": "32a14ff4aa2a9156",
+        "x": 155,
+        "y": 76,
+        "width": 100,
+        "height": 109,
+        "centerX": 205,
+        "centerY": 131,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:38.515Z"
+      },
+      "clickZone2": null,
+      "lastDetected": {
+        "at": "2027-01-01T09:06:46.973Z",
+        "home": 33,
+        "away": 33
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:06:46.973Z",
+        "home": 32,
+        "away": 32
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:06:46.972Z",
+        "count": 1,
+        "values": [
+          33
+        ],
+        "text": "number detected (33)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:06:47.264Z",
+        "generation": 7,
+        "kind": "done",
+        "message": "sequence complete in 291ms (single click, no Click Zone 2)",
+        "detectedAt": "2027-01-01T09:06:46.973Z",
+        "totalMs": 291
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:06:35.127Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned source tab to http://127.0.0.1:4101/?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:35.165Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned target tab to http://127.0.0.1:4101/target?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:42.940Z",
+          "generation": 7,
+          "kind": "arm",
+          "message": "armed single-shot (both)"
+        },
+        {
+          "at": "2027-01-01T09:06:43.083Z",
+          "generation": 7,
+          "kind": "watch",
+          "message": "watching (both) in tab 085e52f82f8ae4cc"
+        },
+        {
+          "at": "2027-01-01T09:06:46.973Z",
+          "generation": 7,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 250ms)",
+          "detectedAt": "2027-01-01T09:06:46.973Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:06:47.006Z",
+          "generation": 7,
+          "kind": "click1",
+          "message": "click 1 at (205,131) -> <b> 0",
+          "detectedAt": "2027-01-01T09:06:46.973Z",
+          "click1At": "2027-01-01T09:06:47.006Z",
+          "totalMs": 33
+        },
+        {
+          "at": "2027-01-01T09:06:47.264Z",
+          "generation": 7,
+          "kind": "done",
+          "message": "sequence complete in 291ms (single click, no Click Zone 2)",
+          "detectedAt": "2027-01-01T09:06:46.973Z",
+          "totalMs": 291
+        }
+      ],
+      "createdAt": "2027-01-01T09:06:34.345Z",
+      "updatedAt": "2027-01-01T09:06:54.382Z",
+      "status": "IDLE",
+      "watchPreview": null,
+      "click1Preview": null
+    },
+    {
+      "id": "e00ad62b-dfab-4f02-9602-dc3154c388ad",
+      "label": "Pair 4",
+      "generation": 7,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "both",
+      "note": "",
+      "delayMs": 250,
+      "sourceUrl": "http://127.0.0.1:4101/?run=mycrqk9s",
+      "targetUrl": "http://127.0.0.1:4101/target?run=mycrqk9s",
+      "sourceTabId": "085e52f82f8ae4cc",
+      "targetTabId": "32a14ff4aa2a9156",
+      "watchZone": {
+        "tabId": "085e52f82f8ae4cc",
+        "x": 25,
+        "y": 92,
+        "width": 674,
+        "height": 54,
+        "centerX": 362,
+        "centerY": 119,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:39.128Z"
+      },
+      "clickZone1": {
+        "tabId": "32a14ff4aa2a9156",
+        "x": 277,
+        "y": 76,
+        "width": 100,
+        "height": 109,
+        "centerX": 327,
+        "centerY": 131,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:39.979Z"
+      },
+      "clickZone2": null,
+      "lastDetected": {
+        "at": "2027-01-01T09:06:53.942Z",
+        "home": 5,
+        "away": 4
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:06:53.942Z",
+        "home": 5,
+        "away": 3
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:06:53.942Z",
+        "count": 2,
+        "values": [
+          5,
+          4
+        ],
+        "text": "numbers detected (5, 4)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:06:53.942Z",
+        "generation": 6,
+        "kind": "increase",
+        "message": "increase 3->4 (not armed, nothing clicked)"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:06:38.629Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned source tab to http://127.0.0.1:4101/?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:38.661Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned target tab to http://127.0.0.1:4101/target?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:40.545Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (both) in tab 085e52f82f8ae4cc"
+        },
+        {
+          "at": "2027-01-01T09:06:44.889Z",
+          "generation": 6,
+          "kind": "increase",
+          "message": "increase 4->5 (not armed, nothing clicked)"
+        },
+        {
+          "at": "2027-01-01T09:06:53.942Z",
+          "generation": 6,
+          "kind": "increase",
+          "message": "increase 3->4 (not armed, nothing clicked)"
+        }
+      ],
+      "createdAt": "2027-01-01T09:06:38.520Z",
+      "updatedAt": "2027-01-01T09:06:54.388Z",
+      "status": "IDLE",
+      "watchPreview": null,
+      "click1Preview": null
+    },
+    {
+      "id": "3722b307-352a-478f-8d99-7432ad6c0380",
+      "label": "Pair 5",
+      "generation": 7,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "both",
+      "note": "",
+      "delayMs": 250,
+      "sourceUrl": "http://127.0.0.1:4101/?run=mycrqk9s",
+      "targetUrl": "http://127.0.0.1:4101/target?run=mycrqk9s",
+      "sourceTabId": "085e52f82f8ae4cc",
+      "targetTabId": "32a14ff4aa2a9156",
+      "watchZone": {
+        "tabId": "085e52f82f8ae4cc",
+        "x": 25,
+        "y": 92,
+        "width": 674,
+        "height": 54,
+        "centerX": 362,
+        "centerY": 119,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:39.576Z"
+      },
+      "clickZone1": {
+        "tabId": "32a14ff4aa2a9156",
+        "x": 399,
+        "y": 76,
+        "width": 208,
+        "height": 86,
+        "centerX": 503,
+        "centerY": 119,
+        "vw": 1034,
+        "vh": 613,
+        "capturedAt": "2027-01-01T09:06:40.376Z"
+      },
+      "clickZone2": null,
+      "lastDetected": {
+        "at": "2027-01-01T09:06:54.034Z",
+        "home": 5,
+        "away": 4
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:06:54.034Z",
+        "home": 5,
+        "away": 3
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:06:54.034Z",
+        "count": 2,
+        "values": [
+          5,
+          4
+        ],
+        "text": "numbers detected (5, 4)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:06:54.034Z",
+        "generation": 6,
+        "kind": "increase",
+        "message": "increase 3->4 (not armed, nothing clicked)"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:06:38.705Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned source tab to http://127.0.0.1:4101/?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:38.737Z",
+          "generation": 3,
+          "kind": "attach",
+          "message": "pinned target tab to http://127.0.0.1:4101/target?run=mycrqk9s"
+        },
+        {
+          "at": "2027-01-01T09:06:40.545Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (both) in tab 085e52f82f8ae4cc"
+        },
+        {
+          "at": "2027-01-01T09:06:44.897Z",
+          "generation": 6,
+          "kind": "increase",
+          "message": "increase 4->5 (not armed, nothing clicked)"
+        },
+        {
+          "at": "2027-01-01T09:06:54.034Z",
+          "generation": 6,
+          "kind": "increase",
+          "message": "increase 3->4 (not armed, nothing clicked)"
+        }
+      ],
+      "createdAt": "2027-01-01T09:06:38.541Z",
+      "updatedAt": "2027-01-01T09:06:54.405Z",
+      "status": "IDLE",
+      "watchPreview": null,
+      "click1Preview": null
+    },
+    {
+      "id": "066b9b04-06bd-4012-8498-b692073bfbeb",
+      "label": "A",
+      "generation": 7,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "dbd1f911f955ffa5",
+      "targetTabId": "dbd1f911f955ffa5",
+      "watchZone": {
+        "tabId": "dbd1f911f955ffa5",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:17.349Z"
+      },
+      "clickZone1": null,
+      "clickZone2": {
+        "tabId": "dbd1f911f955ffa5",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:17.349Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:15:17.936Z",
+        "home": 2,
+        "away": 0
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:15:17.936Z",
+        "home": 1,
+        "away": 0
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:15:17.935Z",
+        "count": 2,
+        "values": [
+          2,
+          0
+        ],
+        "text": "numbers detected (2, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:15:18.120Z",
+        "generation": 6,
+        "kind": "done",
+        "message": "sequence complete in 183ms",
+        "detectedAt": "2027-01-01T09:15:17.936Z",
+        "totalMs": 183
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:15:17.479Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab dbd1f911f955ffa5"
+        },
+        {
+          "at": "2027-01-01T09:15:17.523Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (1, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:15:17.936Z",
+          "generation": 6,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 120ms)",
+          "detectedAt": "2027-01-01T09:15:17.936Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:15:17.971Z",
+          "generation": 6,
+          "kind": "click1",
+          "message": "click 1 at (115,275) -> <button> CLICK",
+          "detectedAt": "2027-01-01T09:15:17.936Z",
+          "click1At": "2027-01-01T09:15:17.971Z",
+          "totalMs": 34
+        },
+        {
+          "at": "2027-01-01T09:15:18.120Z",
+          "generation": 6,
+          "kind": "click2",
+          "message": "click 2 at (115,275) -> nothing under point",
+          "detectedAt": "2027-01-01T09:15:17.936Z",
+          "click2At": "2027-01-01T09:15:18.120Z",
+          "totalMs": 183
+        },
+        {
+          "at": "2027-01-01T09:15:18.120Z",
+          "generation": 6,
+          "kind": "done",
+          "message": "sequence complete in 183ms",
+          "detectedAt": "2027-01-01T09:15:17.936Z",
+          "totalMs": 183
+        }
+      ],
+      "createdAt": "2027-01-01T09:15:17.348Z",
+      "updatedAt": "2027-01-01T09:15:18.955Z",
+      "status": "IDLE",
+      "lastError": "waiting for Click Zone 1"
+    },
+    {
+      "id": "5ce5ff3e-6dc5-4b71-a743-a51f9f11da12",
+      "label": "B",
+      "generation": 6,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E3%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E3%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "ccd8f22d9117380a",
+      "targetTabId": "ccd8f22d9117380a",
+      "watchZone": {
+        "tabId": "ccd8f22d9117380a",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:17.750Z"
+      },
+      "clickZone1": {
+        "tabId": "ccd8f22d9117380a",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:17.750Z"
+      },
+      "clickZone2": {
+        "tabId": "ccd8f22d9117380a",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:17.751Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:15:17.859Z",
+        "home": 3,
+        "away": 0,
+        "baseline": true
+      },
+      "previousDetected": null,
+      "lastRead": {
+        "at": "2027-01-01T09:15:17.859Z",
+        "count": 2,
+        "values": [
+          3,
+          0
+        ],
+        "text": "numbers detected (3, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:15:17.859Z",
+        "generation": 6,
+        "kind": "read",
+        "message": "numbers detected (3, 0) - not armed until you turn power on"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:15:17.820Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab ccd8f22d9117380a"
+        },
+        {
+          "at": "2027-01-01T09:15:17.859Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (3, 0) - not armed until you turn power on"
+        }
+      ],
+      "createdAt": "2027-01-01T09:15:17.750Z",
+      "updatedAt": "2027-01-01T09:15:17.751Z",
+      "status": "ARMED"
+    },
+    {
+      "id": "05ad25d8-ce2b-4d10-a3b1-9aa9f9a6ffcf",
+      "label": "C",
+      "generation": 7,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 1400,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "9c16a4c5e51c7d3f",
+      "targetTabId": "9c16a4c5e51c7d3f",
+      "watchZone": {
+        "tabId": "9c16a4c5e51c7d3f",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:19.071Z"
+      },
+      "clickZone1": {
+        "tabId": "9c16a4c5e51c7d3f",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:19.072Z"
+      },
+      "clickZone2": {
+        "tabId": "9c16a4c5e51c7d3f",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:19.072Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:15:19.532Z",
+        "home": 4,
+        "away": 0
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:15:19.532Z",
+        "home": 1,
+        "away": 0
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:15:19.531Z",
+        "count": 2,
+        "values": [
+          4,
+          0
+        ],
+        "text": "numbers detected (4, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:15:20.961Z",
+        "generation": 6,
+        "kind": "abort",
+        "message": "aborted before click 2: pair changed or killed (generation moved)",
+        "detectedAt": "2027-01-01T09:15:19.532Z",
+        "totalMs": 1429
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:15:19.155Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 9c16a4c5e51c7d3f"
+        },
+        {
+          "at": "2027-01-01T09:15:19.189Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (1, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:15:19.532Z",
+          "generation": 6,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 1400ms)",
+          "detectedAt": "2027-01-01T09:15:19.532Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:15:19.558Z",
+          "generation": 6,
+          "kind": "click1",
+          "message": "click 1 at (115,275) -> <button> CLICK",
+          "detectedAt": "2027-01-01T09:15:19.532Z",
+          "click1At": "2027-01-01T09:15:19.558Z",
+          "totalMs": 26
+        },
+        {
+          "at": "2027-01-01T09:15:20.961Z",
+          "generation": 6,
+          "kind": "abort",
+          "message": "aborted before click 2: pair changed or killed (generation moved)",
+          "detectedAt": "2027-01-01T09:15:19.532Z",
+          "totalMs": 1429
+        }
+      ],
+      "createdAt": "2027-01-01T09:15:19.071Z",
+      "updatedAt": "2027-01-01T09:15:20.014Z",
+      "status": "OFF"
+    },
+    {
+      "id": "49a0569c-8d68-411c-8af5-dd26cd49975d",
+      "label": "D",
+      "generation": 6,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E5%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E5%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "aa664ce9ba105987",
+      "targetTabId": "aa664ce9ba105987",
+      "watchZone": {
+        "tabId": "aa664ce9ba105987",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:22.789Z"
+      },
+      "clickZone1": {
+        "tabId": "aa664ce9ba105987",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:22.789Z"
+      },
+      "clickZone2": {
+        "tabId": "aa664ce9ba105987",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:22.789Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:15:22.903Z",
+        "home": 5,
+        "away": 0,
+        "baseline": true
+      },
+      "previousDetected": null,
+      "lastRead": {
+        "at": "2027-01-01T09:15:22.903Z",
+        "count": 2,
+        "values": [
+          5,
+          0
+        ],
+        "text": "numbers detected (5, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:15:23.053Z",
+        "generation": 6,
+        "kind": "reconnect",
+        "message": "digits back in watch zone - re-baselined"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:15:22.879Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab aa664ce9ba105987"
+        },
+        {
+          "at": "2027-01-01T09:15:22.903Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (5, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:15:23.015Z",
+          "generation": 6,
+          "kind": "reconnect",
+          "message": "page reloaded - re-attaching watcher"
+        },
+        {
+          "at": "2027-01-01T09:15:23.053Z",
+          "generation": 6,
+          "kind": "reconnect",
+          "message": "digits back in watch zone - re-baselined"
+        }
+      ],
+      "createdAt": "2027-01-01T09:15:22.789Z",
+      "updatedAt": "2027-01-01T09:15:22.790Z",
+      "status": "ARMED"
+    },
+    {
+      "id": "19d4c28f-1766-451b-805b-ab035c9ed48d",
+      "label": "F",
+      "generation": 6,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E9%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E9%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "6d2ff6a0ba3912d8",
+      "targetTabId": "6d2ff6a0ba3912d8",
+      "watchZone": {
+        "tabId": "6d2ff6a0ba3912d8",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:24.478Z"
+      },
+      "clickZone1": {
+        "tabId": "6d2ff6a0ba3912d8",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:24.478Z"
+      },
+      "clickZone2": {
+        "tabId": "6d2ff6a0ba3912d8",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:24.478Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:15:24.603Z",
+        "home": 9,
+        "away": 0,
+        "baseline": true
+      },
+      "previousDetected": null,
+      "lastRead": {
+        "at": "2027-01-01T09:15:24.603Z",
+        "count": 2,
+        "values": [
+          9,
+          0
+        ],
+        "text": "numbers detected (9, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:15:40.014Z",
+        "generation": 6,
+        "kind": "error",
+        "message": "watch zone stayed empty - board never came back"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:15:24.561Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 6d2ff6a0ba3912d8"
+        },
+        {
+          "at": "2027-01-01T09:15:24.603Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (9, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:15:24.681Z",
+          "generation": 6,
+          "kind": "reconnect",
+          "message": "page reloaded - re-attaching watcher"
+        },
+        {
+          "at": "2027-01-01T09:15:29.786Z",
+          "generation": 6,
+          "kind": "recover",
+          "message": "board empty after reload - re-entering the match (1/2)"
+        },
+        {
+          "at": "2027-01-01T09:15:34.903Z",
+          "generation": 6,
+          "kind": "recover",
+          "message": "board empty after reload - re-entering the match (2/2)"
+        },
+        {
+          "at": "2027-01-01T09:15:40.014Z",
+          "generation": 6,
+          "kind": "error",
+          "message": "watch zone stayed empty - board never came back"
+        }
+      ],
+      "createdAt": "2027-01-01T09:15:24.475Z",
+      "updatedAt": "2027-01-01T09:15:24.478Z",
+      "status": "RECONNECTING"
+    },
+    {
+      "id": "0cac3408-4eca-4f8b-a7d3-26210fb9e3f1",
+      "label": "G",
+      "generation": 6,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": true,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "http://127.0.0.1:3998/#/IP/EV9",
+      "targetUrl": "http://127.0.0.1:3998/#/IP/EV9",
+      "sourceTabId": "10b7f74f218d1aab",
+      "targetTabId": "10b7f74f218d1aab",
+      "watchZone": {
+        "tabId": "10b7f74f218d1aab",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:41.666Z"
+      },
+      "clickZone1": {
+        "tabId": "10b7f74f218d1aab",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:41.666Z"
+      },
+      "clickZone2": {
+        "tabId": "10b7f74f218d1aab",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:15:41.667Z"
+      },
+      "lastDetected": null,
+      "previousDetected": null,
+      "lastRead": null,
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:15:41.696Z",
+        "generation": 6,
+        "kind": "watch",
+        "message": "watching (home) in tab 10b7f74f218d1aab"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:15:41.696Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 10b7f74f218d1aab"
+        }
+      ],
+      "createdAt": "2027-01-01T09:15:41.665Z",
+      "updatedAt": "2027-01-01T09:15:41.668Z",
+      "status": "RECONNECTING"
+    },
+    {
+      "id": "f5f3b76b-5237-4542-8415-1a7e7f6c1153",
+      "label": "A",
+      "generation": 7,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "8c1f121e7eb268bc",
+      "targetTabId": "8c1f121e7eb268bc",
+      "watchZone": {
+        "tabId": "8c1f121e7eb268bc",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:01.455Z"
+      },
+      "clickZone1": null,
+      "clickZone2": {
+        "tabId": "8c1f121e7eb268bc",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:01.458Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:16:02.082Z",
+        "home": 2,
+        "away": 0
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:16:02.082Z",
+        "home": 1,
+        "away": 0
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:16:02.082Z",
+        "count": 2,
+        "values": [
+          2,
+          0
+        ],
+        "text": "numbers detected (2, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:16:02.266Z",
+        "generation": 6,
+        "kind": "done",
+        "message": "sequence complete in 183ms",
+        "detectedAt": "2027-01-01T09:16:02.083Z",
+        "totalMs": 183
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:16:01.587Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 8c1f121e7eb268bc"
+        },
+        {
+          "at": "2027-01-01T09:16:01.638Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (1, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:16:02.083Z",
+          "generation": 6,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 120ms)",
+          "detectedAt": "2027-01-01T09:16:02.083Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:16:02.117Z",
+          "generation": 6,
+          "kind": "click1",
+          "message": "click 1 at (115,275) -> <button> CLICK",
+          "detectedAt": "2027-01-01T09:16:02.083Z",
+          "click1At": "2027-01-01T09:16:02.117Z",
+          "totalMs": 34
+        },
+        {
+          "at": "2027-01-01T09:16:02.265Z",
+          "generation": 6,
+          "kind": "click2",
+          "message": "click 2 at (115,275) -> nothing under point",
+          "detectedAt": "2027-01-01T09:16:02.083Z",
+          "click2At": "2027-01-01T09:16:02.265Z",
+          "totalMs": 182
+        },
+        {
+          "at": "2027-01-01T09:16:02.266Z",
+          "generation": 6,
+          "kind": "done",
+          "message": "sequence complete in 183ms",
+          "detectedAt": "2027-01-01T09:16:02.083Z",
+          "totalMs": 183
+        }
+      ],
+      "createdAt": "2027-01-01T09:16:01.454Z",
+      "updatedAt": "2027-01-01T09:16:03.104Z",
+      "status": "IDLE",
+      "lastError": "waiting for Click Zone 1"
+    },
+    {
+      "id": "e1423fdf-8209-4f59-a216-c3476718f7bf",
+      "label": "B",
+      "generation": 6,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E3%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E3%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "620dcf34dbd10c16",
+      "targetTabId": "620dcf34dbd10c16",
+      "watchZone": {
+        "tabId": "620dcf34dbd10c16",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:01.899Z"
+      },
+      "clickZone1": {
+        "tabId": "620dcf34dbd10c16",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:01.899Z"
+      },
+      "clickZone2": {
+        "tabId": "620dcf34dbd10c16",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:01.899Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:16:02.001Z",
+        "home": 3,
+        "away": 0,
+        "baseline": true
+      },
+      "previousDetected": null,
+      "lastRead": {
+        "at": "2027-01-01T09:16:02.000Z",
+        "count": 2,
+        "values": [
+          3,
+          0
+        ],
+        "text": "numbers detected (3, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:16:02.001Z",
+        "generation": 6,
+        "kind": "read",
+        "message": "numbers detected (3, 0) - not armed until you turn power on"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:16:01.962Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 620dcf34dbd10c16"
+        },
+        {
+          "at": "2027-01-01T09:16:02.001Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (3, 0) - not armed until you turn power on"
+        }
+      ],
+      "createdAt": "2027-01-01T09:16:01.898Z",
+      "updatedAt": "2027-01-01T09:16:01.900Z",
+      "status": "ARMED"
+    },
+    {
+      "id": "2df32527-4ee3-4401-a2b5-48f0d47277c8",
+      "label": "C",
+      "generation": 7,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 1400,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "f211939fea21ab86",
+      "targetTabId": "f211939fea21ab86",
+      "watchZone": {
+        "tabId": "f211939fea21ab86",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:03.217Z"
+      },
+      "clickZone1": {
+        "tabId": "f211939fea21ab86",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:03.218Z"
+      },
+      "clickZone2": {
+        "tabId": "f211939fea21ab86",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:03.218Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:16:03.685Z",
+        "home": 4,
+        "away": 0
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:16:03.685Z",
+        "home": 1,
+        "away": 0
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:16:03.685Z",
+        "count": 2,
+        "values": [
+          4,
+          0
+        ],
+        "text": "numbers detected (4, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:16:05.141Z",
+        "generation": 6,
+        "kind": "abort",
+        "message": "aborted before click 2: pair changed or killed (generation moved)",
+        "detectedAt": "2027-01-01T09:16:03.686Z",
+        "totalMs": 1454
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:16:03.295Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab f211939fea21ab86"
+        },
+        {
+          "at": "2027-01-01T09:16:03.335Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (1, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:16:03.687Z",
+          "generation": 6,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 1400ms)",
+          "detectedAt": "2027-01-01T09:16:03.686Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:16:03.728Z",
+          "generation": 6,
+          "kind": "click1",
+          "message": "click 1 at (115,275) -> <button> CLICK",
+          "detectedAt": "2027-01-01T09:16:03.686Z",
+          "click1At": "2027-01-01T09:16:03.728Z",
+          "totalMs": 41
+        },
+        {
+          "at": "2027-01-01T09:16:05.141Z",
+          "generation": 6,
+          "kind": "abort",
+          "message": "aborted before click 2: pair changed or killed (generation moved)",
+          "detectedAt": "2027-01-01T09:16:03.686Z",
+          "totalMs": 1454
+        }
+      ],
+      "createdAt": "2027-01-01T09:16:03.217Z",
+      "updatedAt": "2027-01-01T09:16:04.157Z",
+      "status": "OFF"
+    },
+    {
+      "id": "2b1cc928-26ce-431f-b6ab-df407f2077e6",
+      "label": "D",
+      "generation": 6,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E5%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E5%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "ee637772825eb0cf",
+      "targetTabId": "ee637772825eb0cf",
+      "watchZone": {
+        "tabId": "ee637772825eb0cf",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:06.915Z"
+      },
+      "clickZone1": {
+        "tabId": "ee637772825eb0cf",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:06.915Z"
+      },
+      "clickZone2": {
+        "tabId": "ee637772825eb0cf",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:06.915Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:16:07.010Z",
+        "home": 5,
+        "away": 0,
+        "baseline": true
+      },
+      "previousDetected": null,
+      "lastRead": {
+        "at": "2027-01-01T09:16:07.009Z",
+        "count": 2,
+        "values": [
+          5,
+          0
+        ],
+        "text": "numbers detected (5, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:16:07.138Z",
+        "generation": 6,
+        "kind": "reconnect",
+        "message": "digits back in watch zone - re-baselined"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:16:06.976Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab ee637772825eb0cf"
+        },
+        {
+          "at": "2027-01-01T09:16:07.010Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (5, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:16:07.099Z",
+          "generation": 6,
+          "kind": "reconnect",
+          "message": "page reloaded - re-attaching watcher"
+        },
+        {
+          "at": "2027-01-01T09:16:07.138Z",
+          "generation": 6,
+          "kind": "reconnect",
+          "message": "digits back in watch zone - re-baselined"
+        }
+      ],
+      "createdAt": "2027-01-01T09:16:06.914Z",
+      "updatedAt": "2027-01-01T09:16:06.916Z",
+      "status": "ARMED"
+    },
+    {
+      "id": "e92518a5-a56c-47ad-a006-f8f24d9cb5f0",
+      "label": "F",
+      "generation": 6,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E9%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E9%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "f8541c5c666c7c60",
+      "targetTabId": "f8541c5c666c7c60",
+      "watchZone": {
+        "tabId": "f8541c5c666c7c60",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:08.582Z"
+      },
+      "clickZone1": {
+        "tabId": "f8541c5c666c7c60",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:08.582Z"
+      },
+      "clickZone2": {
+        "tabId": "f8541c5c666c7c60",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:08.583Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:16:08.737Z",
+        "home": 9,
+        "away": 0,
+        "baseline": true
+      },
+      "previousDetected": null,
+      "lastRead": {
+        "at": "2027-01-01T09:16:08.736Z",
+        "count": 2,
+        "values": [
+          9,
+          0
+        ],
+        "text": "numbers detected (9, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:16:24.114Z",
+        "generation": 6,
+        "kind": "error",
+        "message": "watch zone stayed empty - board never came back"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:16:08.697Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab f8541c5c666c7c60"
+        },
+        {
+          "at": "2027-01-01T09:16:08.736Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (9, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:16:08.828Z",
+          "generation": 6,
+          "kind": "reconnect",
+          "message": "page reloaded - re-attaching watcher"
+        },
+        {
+          "at": "2027-01-01T09:16:13.928Z",
+          "generation": 6,
+          "kind": "recover",
+          "message": "board empty after reload - re-entering the match (1/2)"
+        },
+        {
+          "at": "2027-01-01T09:16:19.029Z",
+          "generation": 6,
+          "kind": "recover",
+          "message": "board empty after reload - re-entering the match (2/2)"
+        },
+        {
+          "at": "2027-01-01T09:16:24.114Z",
+          "generation": 6,
+          "kind": "error",
+          "message": "watch zone stayed empty - board never came back"
+        }
+      ],
+      "createdAt": "2027-01-01T09:16:08.581Z",
+      "updatedAt": "2027-01-01T09:16:08.583Z",
+      "status": "RECONNECTING"
+    },
+    {
+      "id": "4c16b724-b858-4cab-a58e-d0a7983779bf",
+      "label": "G",
+      "generation": 6,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": true,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "http://127.0.0.1:3998/#/IP/EV9",
+      "targetUrl": "http://127.0.0.1:3998/#/IP/EV9",
+      "sourceTabId": "505b2f282d96c3e4",
+      "targetTabId": "505b2f282d96c3e4",
+      "watchZone": {
+        "tabId": "505b2f282d96c3e4",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:25.767Z"
+      },
+      "clickZone1": {
+        "tabId": "505b2f282d96c3e4",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:25.767Z"
+      },
+      "clickZone2": {
+        "tabId": "505b2f282d96c3e4",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:16:25.767Z"
+      },
+      "lastDetected": null,
+      "previousDetected": null,
+      "lastRead": null,
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:16:25.802Z",
+        "generation": 6,
+        "kind": "watch",
+        "message": "watching (home) in tab 505b2f282d96c3e4"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:16:25.802Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 505b2f282d96c3e4"
+        }
+      ],
+      "createdAt": "2027-01-01T09:16:25.766Z",
+      "updatedAt": "2027-01-01T09:16:25.768Z",
+      "status": "RECONNECTING"
+    },
+    {
+      "id": "7bf37f60-a6fb-4cdb-8945-5cf49dba64b3",
+      "label": "A",
+      "generation": 7,
+      "power": "ON",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "17abdbd55279b054",
+      "targetTabId": "17abdbd55279b054",
+      "watchZone": {
+        "tabId": "17abdbd55279b054",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:44.146Z"
+      },
+      "clickZone1": null,
+      "clickZone2": {
+        "tabId": "17abdbd55279b054",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:44.147Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:22:44.789Z",
+        "home": 2,
+        "away": 0
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:22:44.789Z",
+        "home": 1,
+        "away": 0
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:22:44.788Z",
+        "count": 2,
+        "values": [
+          2,
+          0
+        ],
+        "text": "numbers detected (2, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:22:44.969Z",
+        "generation": 6,
+        "kind": "done",
+        "message": "sequence complete in 179ms",
+        "detectedAt": "2027-01-01T09:22:44.789Z",
+        "totalMs": 179
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:22:44.287Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 17abdbd55279b054"
+        },
+        {
+          "at": "2027-01-01T09:22:44.343Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (1, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:22:44.789Z",
+          "generation": 6,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 120ms)",
+          "detectedAt": "2027-01-01T09:22:44.789Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:22:44.821Z",
+          "generation": 6,
+          "kind": "click1",
+          "message": "click 1 at (115,275) -> <button> CLICK",
+          "detectedAt": "2027-01-01T09:22:44.789Z",
+          "click1At": "2027-01-01T09:22:44.821Z",
+          "totalMs": 31
+        },
+        {
+          "at": "2027-01-01T09:22:44.969Z",
+          "generation": 6,
+          "kind": "click2",
+          "message": "click 2 at (115,275) -> nothing under point",
+          "detectedAt": "2027-01-01T09:22:44.789Z",
+          "click2At": "2027-01-01T09:22:44.969Z",
+          "totalMs": 179
+        },
+        {
+          "at": "2027-01-01T09:22:44.969Z",
+          "generation": 6,
+          "kind": "done",
+          "message": "sequence complete in 179ms",
+          "detectedAt": "2027-01-01T09:22:44.789Z",
+          "totalMs": 179
+        }
+      ],
+      "createdAt": "2027-01-01T09:22:44.141Z",
+      "updatedAt": "2027-01-01T09:22:45.802Z",
+      "status": "IDLE",
+      "lastError": "waiting for Click Zone 1"
+    },
+    {
+      "id": "01905762-0953-49ce-a384-3d6a8205a106",
+      "label": "B",
+      "generation": 6,
+      "power": "ON",
+      "armed": true,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E3%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E3%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "d9174a4740337790",
+      "targetTabId": "d9174a4740337790",
+      "watchZone": {
+        "tabId": "d9174a4740337790",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:44.610Z"
+      },
+      "clickZone1": {
+        "tabId": "d9174a4740337790",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:44.613Z"
+      },
+      "clickZone2": {
+        "tabId": "d9174a4740337790",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:44.613Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:22:44.710Z",
+        "home": 3,
+        "away": 0,
+        "baseline": true
+      },
+      "previousDetected": null,
+      "lastRead": {
+        "at": "2027-01-01T09:22:44.709Z",
+        "count": 2,
+        "values": [
+          3,
+          0
+        ],
+        "text": "numbers detected (3, 0)"
+      },
+      "lastTargetRead": {
+        "at": "2027-01-01T09:22:45.177Z",
+        "text": "3 0 CLICK"
+      },
+      "lastEvent": {
+        "at": "2027-01-01T09:22:44.710Z",
+        "generation": 6,
+        "kind": "read",
+        "message": "numbers detected (3, 0) - not armed until you turn power on"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:22:44.673Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab d9174a4740337790"
+        },
+        {
+          "at": "2027-01-01T09:22:44.710Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (3, 0) - not armed until you turn power on"
+        }
+      ],
+      "createdAt": "2027-01-01T09:22:44.609Z",
+      "updatedAt": "2027-01-01T09:22:44.614Z",
+      "status": "ARMED"
+    },
+    {
+      "id": "f9092d3f-821f-4706-894e-b176468cb789",
+      "label": "C",
+      "generation": 7,
+      "power": "OFF",
+      "armed": false,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 1400,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E1%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "842254b973dc6241",
+      "targetTabId": "842254b973dc6241",
+      "watchZone": {
+        "tabId": "842254b973dc6241",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:45.940Z"
+      },
+      "clickZone1": {
+        "tabId": "842254b973dc6241",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:45.941Z"
+      },
+      "clickZone2": {
+        "tabId": "842254b973dc6241",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:45.941Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:22:46.507Z",
+        "home": 4,
+        "away": 0
+      },
+      "previousDetected": {
+        "at": "2027-01-01T09:22:46.507Z",
+        "home": 1,
+        "away": 0
+      },
+      "lastRead": {
+        "at": "2027-01-01T09:22:46.507Z",
+        "count": 2,
+        "values": [
+          4,
+          0
+        ],
+        "text": "numbers detected (4, 0)"
+      },
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:22:47.976Z",
+        "generation": 6,
+        "kind": "abort",
+        "message": "aborted before click 2: pair changed or killed (generation moved)",
+        "detectedAt": "2027-01-01T09:22:46.507Z",
+        "totalMs": 1468
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:22:46.110Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 842254b973dc6241"
+        },
+        {
+          "at": "2027-01-01T09:22:46.143Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (1, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:22:46.508Z",
+          "generation": 6,
+          "kind": "detected",
+          "message": "increase detected -> fire step 1 (delay 1400ms)",
+          "detectedAt": "2027-01-01T09:22:46.507Z",
+          "totalMs": 0
+        },
+        {
+          "at": "2027-01-01T09:22:46.569Z",
+          "generation": 6,
+          "kind": "click1",
+          "message": "click 1 at (115,275) -> <button> CLICK",
+          "detectedAt": "2027-01-01T09:22:46.507Z",
+          "click1At": "2027-01-01T09:22:46.569Z",
+          "totalMs": 61
+        },
+        {
+          "at": "2027-01-01T09:22:47.976Z",
+          "generation": 6,
+          "kind": "abort",
+          "message": "aborted before click 2: pair changed or killed (generation moved)",
+          "detectedAt": "2027-01-01T09:22:46.507Z",
+          "totalMs": 1468
+        }
+      ],
+      "createdAt": "2027-01-01T09:22:45.940Z",
+      "updatedAt": "2027-01-01T09:22:46.964Z",
+      "status": "OFF"
+    },
+    {
+      "id": "67e3cf55-32f5-427f-96a7-7353f6c4e485",
+      "label": "D",
+      "generation": 6,
+      "power": "ON",
+      "armed": true,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E5%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E5%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "76069a00662c9914",
+      "targetTabId": "76069a00662c9914",
+      "watchZone": {
+        "tabId": "76069a00662c9914",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:49.816Z"
+      },
+      "clickZone1": {
+        "tabId": "76069a00662c9914",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:49.816Z"
+      },
+      "clickZone2": {
+        "tabId": "76069a00662c9914",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:49.817Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:22:49.946Z",
+        "home": 5,
+        "away": 0,
+        "baseline": true
+      },
+      "previousDetected": null,
+      "lastRead": {
+        "at": "2027-01-01T09:22:49.945Z",
+        "count": 2,
+        "values": [
+          5,
+          0
+        ],
+        "text": "numbers detected (5, 0)"
+      },
+      "lastTargetRead": {
+        "at": "2027-01-01T09:22:50.420Z",
+        "text": "5 0 CLICK"
+      },
+      "lastEvent": {
+        "at": "2027-01-01T09:22:50.090Z",
+        "generation": 6,
+        "kind": "reconnect",
+        "message": "digits back in watch zone - re-baselined"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:22:49.910Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 76069a00662c9914"
+        },
+        {
+          "at": "2027-01-01T09:22:49.946Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (5, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:22:50.055Z",
+          "generation": 6,
+          "kind": "reconnect",
+          "message": "page reloaded - re-attaching watcher"
+        },
+        {
+          "at": "2027-01-01T09:22:50.090Z",
+          "generation": 6,
+          "kind": "reconnect",
+          "message": "digits back in watch zone - re-baselined"
+        }
+      ],
+      "createdAt": "2027-01-01T09:22:49.815Z",
+      "updatedAt": "2027-01-01T09:22:49.817Z",
+      "status": "ARMED"
+    },
+    {
+      "id": "6cec276c-e7d6-4bee-97c5-f4a22a2242cc",
+      "label": "F",
+      "generation": 6,
+      "power": "ON",
+      "armed": true,
+      "dryRun": false,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E9%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "targetUrl": "data:text/html;charset=utf-8,%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cstyle%3E%0A%20%20body%7Bmargin%3A0%3Bfont%3A700%2042px%20ui-monospace%2CConsolas%2Cmonospace%3Bcolor%3A%23fff%3Bbackground%3A%230b1220%7D%0A%20%20.box%7Bposition%3Aabsolute%3Bwidth%3A130px%3Bheight%3A70px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Acenter%7D%0A%20%20%23h%7Bleft%3A40px%3Btop%3A40px%7D%23a%7Bleft%3A220px%3Btop%3A40px%7D%0A%20%20%23b1%7Bleft%3A40px%3Btop%3A240px%3Bwidth%3A150px%3Bheight%3A70px%3Bbackground%3A%23173a2a%3Bborder%3A1px%20solid%20%2322c55e%3Bfont-size%3A16px%7D%0A%3C%2Fstyle%3E%0A%3Cdiv%20class%3D%22box%22%20id%3D%22h%22%3E9%3C%2Fdiv%3E%3Cdiv%20class%3D%22box%22%20id%3D%22a%22%3E0%3C%2Fdiv%3E%0A%3Cbutton%20id%3D%22b1%22%20class%3D%22box%22%20onclick%3D%22window.clicks%3D(window.clicks%7C%7C0)%2B1%22%3ECLICK%3C%2Fbutton%3E",
+      "sourceTabId": "3323220d8b3d78d6",
+      "targetTabId": "3323220d8b3d78d6",
+      "watchZone": {
+        "tabId": "3323220d8b3d78d6",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:51.548Z"
+      },
+      "clickZone1": {
+        "tabId": "3323220d8b3d78d6",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:51.548Z"
+      },
+      "clickZone2": {
+        "tabId": "3323220d8b3d78d6",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:22:51.549Z"
+      },
+      "lastDetected": {
+        "at": "2027-01-01T09:22:51.639Z",
+        "home": 9,
+        "away": 0,
+        "baseline": true
+      },
+      "previousDetected": null,
+      "lastRead": {
+        "at": "2027-01-01T09:22:51.639Z",
+        "count": 2,
+        "values": [
+          9,
+          0
+        ],
+        "text": "numbers detected (9, 0)"
+      },
+      "lastTargetRead": {
+        "at": "2027-01-01T09:22:52.115Z",
+        "text": "CLICK"
+      },
+      "lastEvent": {
+        "at": "2027-01-01T09:23:07.041Z",
+        "generation": 6,
+        "kind": "error",
+        "message": "watch zone stayed empty - board never came back"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:22:51.603Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab 3323220d8b3d78d6"
+        },
+        {
+          "at": "2027-01-01T09:22:51.639Z",
+          "generation": 6,
+          "kind": "read",
+          "message": "numbers detected (9, 0) - not armed until you turn power on"
+        },
+        {
+          "at": "2027-01-01T09:22:51.742Z",
+          "generation": 6,
+          "kind": "reconnect",
+          "message": "page reloaded - re-attaching watcher"
+        },
+        {
+          "at": "2027-01-01T09:22:56.852Z",
+          "generation": 6,
+          "kind": "recover",
+          "message": "board empty after reload - re-entering the match (1/2)"
+        },
+        {
+          "at": "2027-01-01T09:23:01.950Z",
+          "generation": 6,
+          "kind": "recover",
+          "message": "board empty after reload - re-entering the match (2/2)"
+        },
+        {
+          "at": "2027-01-01T09:23:07.041Z",
+          "generation": 6,
+          "kind": "error",
+          "message": "watch zone stayed empty - board never came back"
+        }
+      ],
+      "createdAt": "2027-01-01T09:22:51.547Z",
+      "updatedAt": "2027-01-01T09:22:51.549Z",
+      "status": "RECONNECTING"
+    },
+    {
+      "id": "f232ffd6-54a7-462d-82db-4bb6f394f10b",
+      "label": "G",
+      "generation": 6,
+      "power": "ON",
+      "armed": true,
+      "dryRun": true,
+      "mode": "home",
+      "note": "",
+      "delayMs": 120,
+      "sourceUrl": "http://127.0.0.1:3998/#/IP/B1",
+      "targetUrl": "http://127.0.0.1:3998/#/IP/B1",
+      "sourceTabId": "c306160df859ae19",
+      "targetTabId": "c306160df859ae19",
+      "watchZone": {
+        "tabId": "c306160df859ae19",
+        "x": 30,
+        "y": 30,
+        "width": 320,
+        "height": 90,
+        "centerX": 190,
+        "centerY": 75,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:23:08.755Z"
+      },
+      "clickZone1": {
+        "tabId": "c306160df859ae19",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:23:08.755Z"
+      },
+      "clickZone2": {
+        "tabId": "c306160df859ae19",
+        "x": 40,
+        "y": 240,
+        "width": 150,
+        "height": 70,
+        "centerX": 115,
+        "centerY": 275,
+        "vw": null,
+        "vh": null,
+        "capturedAt": "2027-01-01T09:23:08.755Z"
+      },
+      "lastDetected": null,
+      "previousDetected": null,
+      "lastRead": null,
+      "lastTargetRead": null,
+      "lastEvent": {
+        "at": "2027-01-01T09:23:08.769Z",
+        "generation": 6,
+        "kind": "watch",
+        "message": "watching (home) in tab c306160df859ae19"
+      },
+      "log": [
+        {
+          "at": "2027-01-01T09:23:08.769Z",
+          "generation": 6,
+          "kind": "watch",
+          "message": "watching (home) in tab c306160df859ae19"
+        }
+      ],
+      "createdAt": "2027-01-01T09:23:08.754Z",
+      "updatedAt": "2027-01-01T09:23:08.755Z",
+      "status": "RECONNECTING"
+    }
+  ]
 }
