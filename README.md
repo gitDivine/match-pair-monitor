@@ -38,11 +38,35 @@ to the code. Book logins live in the dedicated Chrome profile, never in here.
 
 ## 1. Start Chrome with the debug port
 
-Close every Chrome window first (the port only opens on a fresh start), then run
-this as one line:
+Close every Chrome window first (the port only opens on a fresh start), then run:
 
 ```powershell
-& "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="$env:USERPROFILE\.mpm-chrome-profile" --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-features=AutomaticTabDiscarding,CalculateNativeWinOcclusion
+npm run launch
+```
+
+That forks your everyday Chrome profile into `~\.mpm-chrome-profile` - cookies,
+login state and earned clearance included, caches left behind - and then starts
+Chrome with the debug port and the anti-throttle switches. The forked values are
+encrypted with the key in `Local State`, so that file is carried over too; a stub
+one leaves the copied cookie database unreadable. If Chrome is still running the
+script says so and waits, because the cookie database stays locked while it is
+open. Close Chrome, run it, and let it relaunch; your daily browsing is untouched.
+`--replace` closes a Chrome that still holds port 9222, `--no-fork` starts on the
+scratch profile alone, `--force` skips the wait and accepts an empty jar.
+
+Forking matters because a scratch profile looks brand new to the edge: no
+history, no clearance, and a session token that fights the one your normal window
+holds. Measured on a cold scratch jar, betano.ng answered `403` while the UA was
+genuine and `navigator.webdriver` was already `false` - the jar is what gets
+challenged, not the automation. On the fork both books answer `200`.
+
+Re-run `npm run launch` when a book starts blocking again: the fork drifts from
+your real profile as both age.
+
+The manual equivalent, if you want it without the script:
+
+```powershell
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="$env:USERPROFILE\.mpm-chrome-profile" --profile-directory=Default --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-features=AutomaticTabDiscarding,CalculateNativeWinOcclusion --disable-blink-features=AutomationControlled
 ```
 
 Keep it on one line. If you wrap it, every line except the last needs a trailing
@@ -53,7 +77,7 @@ Log into your books in those windows, open the match pages, and leave them
 running - one page per window, not several tabs in one. The dedicated
 `--user-data-dir` keeps this profile separate from your daily browsing profile.
 
-You can skip this step entirely: `npm start` runs exactly this command itself
+You can skip this step entirely: `npm start` runs a launch itself
 when nothing is listening on 9222 (see below), so the app opens the same profile
 for you.
 
@@ -349,6 +373,7 @@ instead of sitting on a blank board:
 | script | purpose |
 | --- | --- |
 | `npm start` | run the monitor + dashboard on port 3000 |
+| `npm run launch` | fork your everyday Chrome profile into `~\.mpm-chrome-profile` (cookies and clearance, no caches) and start Chrome on it with the debug port and anti-throttle switches. Waits if Chrome is still open, because the cookie database is locked until it closes; `--replace` closes a Chrome holding 9222, `--no-fork` uses the plain scratch profile. Prints `PASS` only when the fork carries clearance cookies, and checks `navigator.webdriver` is still false |
 | `npm run attach-test` | check that CDP is reachable and list the open tabs |
 | `npm run e2e` | full live run against two throwaway fixture sites: picks with real mouse drags, readouts, cross-fire isolation, single-number zone, mid-sequence behaviour, reload re-baseline, dry run, and three reader shapes - a number under a `pointer-events: none` veil, a number inside a same-origin `srcdoc` frame, and a two-number zone where the away side moves. Starts its own Chrome (9333) and its own server (3100), so a dashboard on 3000 is untouched |
 | `npm run probe` | bot-wall / reachability probe of a real book: starts a real Chrome on 9222 and reports status, `navigator.webdriver`, iframes and Cloudflare/CAPTCHA markers |

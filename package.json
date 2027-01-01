@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "match-pair-monitor",
   "version": "1.0.0",
   "private": true,
@@ -14,6 +14,7 @@
     "ui-smoke": "node scripts/ui-smoke.js",
     "latency": "node scripts/latency.js",
     "load-cost": "node scripts/load-cost.js",
+    "launch": "node scripts/launch.js",
     "stress": "node scripts/stress.js"
   },
   "dependencies": {
