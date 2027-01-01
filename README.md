@@ -281,6 +281,35 @@ the old value for ~1.2 s. A live reload re-attaches the watcher; when digits com
 back the baseline is restored silently, so a reload never fires on its own and
 the pair stays armed and ready for the next real increase.
 
+A book that reloads itself can still look broken for a while: its shell paints,
+the score area stays blank, and after a few seconds the content appears out of
+nowhere - or the tab appears to hang and never gets there. Two things stack up
+here, and only one of them is ours.
+
+The site's own part is the big one. Measured on a real in-play page on this
+machine: while it hydrates it burns 2-3 seconds of main thread in a handful of
+long tasks, with no automation attached at all. During exactly that window the
+tab cannot paint what has not been parsed yet, and a tab that is hidden does it
+slower still. A few of those at once is the "grey page": the work is real, the
+CPU has four cores, and a reload is at the back of the queue behind the other
+pairs.
+
+Our part used to make it much worse, and no longer does. The observer first
+reacted to every single DOM record, building a `textContent` string per record
+and forcing a layout per record, which on a hydrating book came to thousands of
+forced layouts. It now compares a text node against its own `oldValue` (no string
+built), only builds text for small containers, collapses the batch to distinct
+nodes so a node that flickers 200 times costs one rect read, and past 60 distinct
+nodes marks the whole board dirty and stops reading layout. Same page, same
+measurement (12 s window): 10.7 s of blocked main thread before, 2.3 s after,
+and the pair reported more often in the same window (15 against 5) because the
+observer is no longer its own bottleneck.
+
+Pinning is not the cost - the same page with `MPM_NO_PIN=1` measured the same
+2.5 s. If a book has to reload, give it a few seconds and do not arm or pick into
+it in the meantime: `revive` waits for the navigation to settle first, but a pick
+during a reload is a pick against a half-built document.
+
 ## Scripts
 
 | script | purpose |
@@ -292,6 +321,7 @@ the pair stays armed and ready for the next real increase.
 | `npm run selftest` | end-to-end proof of isolation, mid-sequence abort, reload re-baseline and dry run (uses its own profile/port) |
 | `npm run ui-smoke` | drives the dashboard headlessly: add, label, reload, power, arm guard, kill, delete, and saves `ui-card.png` so the card can be eyeballed. Wipes existing pairs (also via its emergency-stop check), needs the server running |
 | `npm run latency` | measures detection-to-click latency on a throwaway page in two throwaway Chromes (9334/9335): a front sample, then five samples with the watched window pushed behind another window. Prints `PASS`/`FAIL` against a 500 ms budget. Set `MPM_LAT_DEBUG=lat.click.log` for a per-attempt trace, `MPM_NO_PIN=1` to compare without pinning |
+| `npm run load-cost <url>` | loads a real book in the dedicated profile and measures how much main thread the load spends blocked, bare against the same load with a pair armed over the viewport. Prints the delta against a 1500 ms budget (`--budget=`) and `PASS`/`FAIL`. `--nopin` adds a third shape without pinning, a round count is the second argument, `WINDOW_MS` sets the sample window |
 | `npm run flags-note` | starts a throwaway Chrome *without* the anti-throttle switches, attaches the server to it, connects a dashboard socket and asserts the connect snapshot carries the "throttling flags missing" note; then repeats against a Chrome that has the switches and asserts the note stays away. Own ports (9344/3124) |
 | `npm run stress` | ten pairs on the fixture at once, own browser and port: half-board bursts, then whole-board bursts, repeated. Checks exact click counts per port, cross-port silence, no aborts, every sequence reaching `done`, and the readout returning, while sampling the Chrome's working set. `STRESS_PAIRS=12` to widen, `STRESS_ROUNDS=4` to lengthen, `STRESS_NO_RAM=1` to drop the sampler (it lifts latency by itself) |
 
